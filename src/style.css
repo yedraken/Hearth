@@ -391,6 +391,9 @@ td:first-child{font-weight:700}
 .psts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pst{display:grid;gap:5px;font-weight:600}.pst .stepper output{min-width:34px}
 .menu{display:flex;flex-direction:column;gap:9px}.mlist{list-style:none;margin:0;padding:0}.mlist li{padding:8px 0;border-top:1px solid var(--line)}.mlist a{font-weight:700}.mlist small{display:block;color:var(--ink-2)}
 .wingline{display:grid;gap:8px;min-width:0;margin-top:18px}
+.askbox{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:26px}.askrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}.askrow textarea{min-height:64px;font:1.14rem/1.4 var(--read);border-color:var(--ink)}
+.answer{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:8px;padding:16px 0;border-top:3px double var(--ink);border-bottom:1px solid var(--line-strong);scroll-margin-top:76px;justify-items:start}.answer>*{justify-self:stretch}.answer>.btn,.answer>.link{justify-self:start}.askedq{font:italic 1.24rem/1.35 var(--read);color:var(--ink-2)}
+.answer p,.aians li p{font-family:var(--read)}.aians{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.answer .verdict{margin-top:0}.orpick{font-size:1.5rem;margin-bottom:12px}
 /* Cookbook: serif headings, italic captions, hairline rules instead of boxes */
 body{font-synthesis:none}
 .page-h p,.lead,.sec>p,.hint,.card p,.idea p,.note,.rule p,.dl span,.why p,.r-head .headnote,.step .txt,.sn,.ings li,.mise,.tips,.verdict p,.big span,.fsteps li,.qs p,.elem p,.elev,.tcard span:not(.lvl),.mini span,.pday p,.panel>p,td,.rescue-item p,.sheet-h p,.cook-t,.drill span,.net,.foot{font-family:var(--read)}

@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -17,9 +18,15 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Iterator;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private static final String HOST = "larderlab.local";
@@ -62,6 +69,52 @@ public class MainActivity extends Activity {
             } catch (IOException e) {
                 return null;
             }
+        }
+
+        /** Calls an AI provider with the person's own key. HTTPS only, and no redirects, so a key can't be passed on. */
+        @JavascriptInterface
+        public void http(final String id, final String method, final String url, final String headers, final String body) {
+            new Thread(() -> {
+                int status = 0;
+                byte[] reply = new byte[0];
+                HttpURLConnection c = null;
+                try {
+                    if (!url.startsWith("https://")) throw new IOException("https only");
+                    c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setInstanceFollowRedirects(false);
+                    c.setConnectTimeout(20000);
+                    c.setReadTimeout(150000);
+                    c.setRequestMethod(method);
+                    JSONObject h = new JSONObject(headers);
+                    for (Iterator<String> k = h.keys(); k.hasNext(); ) {
+                        String name = k.next();
+                        c.setRequestProperty(name, h.getString(name));
+                    }
+                    if (!body.isEmpty()) {
+                        c.setDoOutput(true);
+                        try (OutputStream o = c.getOutputStream()) {
+                            o.write(body.getBytes(StandardCharsets.UTF_8));
+                        }
+                    }
+                    status = c.getResponseCode();
+                    try (InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream()) {
+                        if (in != null) reply = readAll(in);
+                    }
+                } catch (Exception e) {
+                    if (reply.length == 0) status = 0;
+                } finally {
+                    if (c != null) c.disconnect();
+                }
+                final String js = "window.__http(" + JSONObject.quote(id) + "," + status + ",'" + Base64.encodeToString(reply, Base64.NO_WRAP) + "')";
+                runOnUiThread(() -> web.evaluateJavascript(js, null));
+            }).start();
+        }
+
+        private byte[] readAll(InputStream in) throws IOException {
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            byte[] b = new byte[16384];
+            for (int n = in.read(b); n > 0 && o.size() < 8000000; n = in.read(b)) o.write(b, 0, n);
+            return o.toByteArray();
         }
 
         @JavascriptInterface

@@ -2,6 +2,7 @@
 
 New in version 2:
 
+- **Ask:** type what's going on in your own words. It works offline, and you can add AI with your own key from DeepSeek, Mistral, Kimi, OpenAI, Gemini, Claude, Qwen, Groq, OpenRouter or any OpenAI-compatible service.
 - **Wing it:** check a stand-in before it goes in the pan, build a dish with no recipe, and practise your instincts.
 - **Today:** three ideas based on your day, your fridge and your budget.
 - **People over:** menus for vegetarians, vegans, allergies and meat lovers, within your time and money.

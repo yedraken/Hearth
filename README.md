@@ -4,16 +4,26 @@
 
 ## Get it
 
-- **Android app:** download `larder-and-lab.apk` from the [latest release](https://github.com/yedraken/Hearth/releases/latest), open it on your phone and allow "Install unknown apps". It needs Android 10 or newer, and works offline.
+- **Android app:** download `larder-and-lab.apk` from the [latest release](https://github.com/yedraken/Hearth/releases/latest), open it on your phone and allow "Install unknown apps". It needs Android 10 or newer, and works offline. Internet is only used if you add AI.
 - **Website:** [yedraken.github.io/Hearth](https://yedraken.github.io/Hearth/), once GitHub Pages is on (see below). You can also download [`docs/index.html`](docs/index.html) and open it in any browser. The whole app is that one file.
 
 ## What it does
 
+- **Ask:** type something like "8 for Christmas dinner, 2 vegetarians, one nut allergy, £70". The built-in offline cook answers straight away. AI is an optional extra.
 - **Today:** say what your day is like, what's in the fridge and what you want to spend. You get three ideas: an easy one, a new one and one that teaches you a skill.
 - **Wing it:** missing an ingredient? It works out what that ingredient was doing, and tells you if your stand-in can do the job, how much to use and what could go wrong. There's also a no-recipe mode, and practice questions.
 - **People over:** menus planned around vegetarians, vegans, allergies, time and budget, with one timeline for everything.
 - **Recipes:** 281 dishes, each with the reasons behind the method. Share any recipe or menu as a cookbook page that opens in any browser.
 - **Learn:** salt, fat, acid and heat, knife skills, techniques and a skill tree.
+
+## Adding AI
+
+Tap **Add AI** on the Today page, pick a provider, paste your key and tap **Connect**. The app loads that provider's current models for you to choose from. You can use DeepSeek, Mistral, Kimi, OpenAI, Gemini, Claude, Qwen, Groq, OpenRouter, or any service that copies OpenAI's format.
+
+- Your key is saved only on your device, unencrypted. It's sent to the provider you picked and nowhere else, and it's left out of exports. Never put a key in this repository.
+- The provider receives your question, plus what the app knows about your kitchen, day, budget, diet and allergies. You pay them for use.
+- The app checks each answer: it drops recipes that don't exist or clash with your allergies, and hides made-up dishes that mention those foods. It can still miss things.
+- Some providers block requests from web pages. If one fails on the website, use the Android app.
 
 ## Please note
 
