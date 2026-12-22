@@ -520,3 +520,8 @@ body{font-synthesis:none}
 @media(max-width:760px){#player{right:0;left:0;bottom:auto;top:env(safe-area-inset-top,0px);width:100%;border-radius:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .cook .sv{color:#8FE0C6}.cook .pi{background:#FF8A55;fill:#0F1411}
+/* Ask about this */
+.tut{display:grid;gap:12px;margin:6px 0 18px;min-width:0}.tlist{display:grid;gap:18px;min-width:0}.te{display:grid;gap:8px;min-width:0;padding-top:14px;border-top:1.5px solid var(--line);scroll-margin-top:90px}.te:first-child{border-top:0;padding-top:0}.te .askedq{margin:0}.te .askedq small{display:block;font:600 .8rem/1.4 var(--body);color:var(--ink-3)}
+.ta{font:1.08rem/1.6 var(--read);overflow-wrap:anywhere;padding-left:14px;border-left:3px solid var(--pine)}.ta p{margin:6px 0 0}.ta ul,.ta ol{margin:6px 0 0;padding-left:22px}.ta li{margin:4px 0}
+.tp{padding:8px 0}.tp p{font:1.04rem/1.55 var(--read);margin:3px 0 4px}.tp .rl{font-size:.9rem}.tact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:4px}.sheet .askrow textarea{min-width:0}
+.sx{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}.sx .sv{margin-top:4px}.link.sask{font-size:.88rem;min-height:36px;padding:6px 0}.cook .sask{color:#8FE0C6}.nrows .ntext{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.nrows small.label{display:block}

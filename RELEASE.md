@@ -1,5 +1,13 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 2.5: ask about anything you're looking at, and keep the answer.**
+
+- **Ask from any page:** techniques, lessons and their sections, recipes, single steps, cook mode and ingredients. It knows which page you're on, so "what should this look like?" works. Ask follow-ups too.
+- **The Ask box on Today** now takes cooking questions, like "what's the difference between stock and broth?", as well as what's in your fridge.
+- **With AI**, your provider answers, guided by Hearth's own lessons. If it fails, or you have no key, you get the closest answer from those lessons, including 33 of the questions cooks ask most.
+- **Save to notes:** one tap keeps an answer with that technique, lesson, recipe or ingredient. You can edit it. Everything collects in My kitchen, under My notes, and in your exports.
+- Typing a space in a box during cook mode no longer jumps to the next step.
+
 **New in 2.4: lessons in depth, every recipe audited, and YouTube throughout.**
 
 - **Learn goes deeper:** all 40 lessons have worked sections, 107 in all, with amounts, timings, tables and tips. The mother sauces lesson now teaches all five, each with a scalable formula, steps, the sauces that come from it and how to fix it.

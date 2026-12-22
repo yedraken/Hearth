@@ -14,14 +14,14 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 - **Wing it:** missing an ingredient? It works out what that ingredient was doing, and tells you if your stand-in can do the job, how much to use and what could go wrong. There's also a no-recipe mode, and practice questions.
 - **People over:** menus planned around vegetarians, vegans, allergies, time and budget, with one timeline for everything.
 - **Recipes:** 364 dishes, each with the reasons behind the method. All of them tell you what to look for, and how to fix what goes wrong. YouTube videos and searches sit beside the recipe and the tricky steps. Share any recipe or menu as a cookbook page that opens in any browser.
-- **Learn:** a 40-lesson professional course, from stocks and jus to butchery, pastry, plating and running a service. Each lesson has the reasoning, worked methods with amounts and timings, tables, videos, faults and fixes, and a drill. Formulas scale to any amount. There are also basics, knife skills, drawings and a technique library.
+- **Learn:** a 40-lesson professional course, from stocks and jus to butchery, pastry, plating and running a service. Each lesson has the reasoning, worked methods with amounts and timings, tables, videos, faults and fixes, and a drill. Formulas scale to any amount. Tap **Ask** on any lesson, technique, recipe or step to ask a question about it, and save the answer to your notes. There are also basics, knife skills, drawings and a technique library.
 
 ## Adding AI
 
 Tap **Add AI** on the Today page, pick a provider, paste your key and tap **Connect**. The app loads that provider's current models for you to choose from. You can use DeepSeek, Mistral, Kimi, OpenAI, Gemini, Claude, Qwen, Groq, OpenRouter, or any service that copies OpenAI's format.
 
 - Your key is saved only on your device, unencrypted. It's sent to the provider you picked and nowhere else, and it's left out of exports. Never put a key in this repository.
-- The provider receives your question, plus what the app knows about your kitchen, day, budget, diet and allergies. You pay them for use.
+- The provider receives your question, your last few questions and answers, the text of the page you're asking about, and what the app knows about your kitchen, day, budget, diet and allergies. Your notes and photos aren't sent. You pay them for use.
 - The app checks each answer: it drops recipes that don't exist or clash with your allergies, and hides made-up dishes that mention those foods. It can still miss things.
 - Some providers block requests from web pages. If one fails on the website, use the Android app.
 
