@@ -267,7 +267,7 @@ function garlicTip(c){if(!HOT(c.h)||!/\b(?:fry|soften|sweat|brown|add|cook|sizzl
  const fam=c.r.ing.find(x=>ONION_WORD[x[0]]);if(fam){const earlier=c.r.steps.slice(0,c.i).filter(x=>HOT(x[0])).map(x=>x[2]).join(' ');if(/\bthen\b/.test(here)&&pat.test(here)||pat.test(earlier)&&!/\{(?:onion|redOnion|shallot|leek)\b/.test(c.s)){return `Add garlic after the ${ONION_WORD[fam[0]]}. It burns in seconds and turns bitter.`}}
  return TASTE.garlic}
 /* Pick the tip for one ingredient at one step, or null if it doesn't apply here */
-function tipFor(id,k,r,i,rows){const st=r.steps[i],s=st[2],row=r.ing.find(x=>x[0]===k)||[];
+function tipFor(id,k,r,i,rows){if(NO_TIP[r.id]&&NO_TIP[r.id].split(' ').includes(k))return null;const st=r.steps[i],s=st[2],row=r.ing.find(x=>x[0]===k)||[];
  const c={id,k,r,i,n:r.steps.length,s,h:st[0],prep:String(row[3]||''),all:r.steps.map(x=>x[2]).join(' ')+' '+r.ing.map(x=>x[3]||'').join(' ')+' '+(r.mise||[]).join(' '),cookedLater:r.steps.slice(i).some(x=>(HOT(x[0])||x[0]==='oven')&&x[2].includes('{'+k))};
  if(id==='garlic')return garlicTip(c);
  if(id==='egg'){if(/[Bb]rush[^.]*\{egg|\{egg\}[^.]*\{panko\}|\bpanade\b|Mix with \{porkMince\}/.test(s))return EGG_GLUE;if(new RegExp('\\bBoil \\{'+k+'\\b').test(s))return 'Lower eggs into water that’s already boiling, then cool them straight away. They peel far more cleanly.'}

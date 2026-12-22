@@ -126,7 +126,7 @@ const PARTY_STAPLES=['bicarb-roasties','perfect-rice'];
 const hasMeat=r=>r.ing.some(i=>(hasProp(i[0],'meat')||hasProp(i[0],'fish'))&&!['bacon','pancetta'].includes(i[0]));
 const scaleOk=(r,n)=>n<=r.base*(r.ctx==='SOLO'?(['Sides','Light'].includes(r.course)?3:2):3);
 function partyPool(o){const ok=r=>(r.ctx!=='STAPLE'||PARTY_STAPLES.includes(r.id))&&safeFor(r,o.avoid)&&!r.ing.some(i=>LEFTOVERS.includes(i[0]))&&S.ratings[r.id]!==-1&&totalOf(r)<=o.mins+(['Sweet'].includes(r.course)?1440:0)&&totalOf(r)<=1500;const L=R.filter(ok);
- const X=o.style==='xmas',g=(k,f)=>{const a=L.filter(f);if(!X)return a;const b=a.filter(r=>XMAS_IDS[k].includes(r.id));return b.length?b:a};return{main:g('main',r=>r.course==='Main'&&(o.style!=='buffet'||r.ctx==='FEAST')),side:g('side',r=>(r.course==='Sides'&&!['stick-blender-mayo','crispy-wings'].includes(r.id))||(r.course==='Light'&&/salad|slaw/i.test(r.title))),pud:g('pud',r=>r.course==='Sweet')}}
+ const X=o.style==='xmas',g=(k,f)=>{const a=L.filter(f);if(!X)return a;const b=a.filter(r=>XMAS_IDS[k].includes(r.id));return b.length?b:a};return{main:g('main',r=>r.course==='Main'&&(o.style!=='buffet'||r.ctx==='FEAST')),side:g('side',r=>(r.course==='Sides'&&!r.extra&&!['stick-blender-mayo','crispy-wings'].includes(r.id))||(r.course==='Light'&&/salad|slaw/i.test(r.title))),pud:g('pud',r=>r.course==='Sweet'&&!r.extra)}}
 function partyNeeds(o){const vg=Math.min(o.vegan,o.n),v=Math.min(o.veg,o.n-vg),m=o.n-vg-v;return{vg,v,m}}
 function partyMenus(o,k=3){const P=partyPool(o),{vg,v,m}=partyNeeds(o),nonMeat=v+vg,lvl=r=>({v:2,g:1,m:0})[diet(r)],needLv=vg?2:v?1:0,rnd=mulberry(o.seed*7919+o.n);
  const fits=(r,l)=>lvl(r)>=l,menus=[],used=new Set();

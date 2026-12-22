@@ -19,9 +19,10 @@ const CUEH=['Read the signs','You notice','It means'],pairs=a=>`<dl class="pairs
 function vLesson(id){const l=lessonOf(id),i=lessonNo(id)-1,p=partOf(l.part),st=chefState(id),prev=COURSE[i-1],next=COURSE[i+1];const rs=l.r.map(x=>R.find(r=>r.id===x)).filter(Boolean),ts=l.t.map(x=>TECH.find(t=>t.id===x)).filter(Boolean);
  const sec=(a,b,h)=>`<section class="sec" id="${a}"><h2>${b}</h2>${h}</section>`;
  return `<a class="back" href="#craft">Back to the course</a><article class="lesson"><header><span class="label">Lesson ${i+1} · ${esc(p[1])}</span><h1>${esc(l.title)}</h1><p class="lead">${esc(l.aim)}</p></header>
- <nav class="toc" aria-label="In this lesson">${[['l-why','Why'],['l-how','Method'],...(l.f||l.calc?[['l-num','Amounts']]:[]),['l-wrong','What goes wrong'],['l-pro','From the pass'],['l-drill','Drill']].map(x=>`<a href="#l-${id}" data-a="jump" data-id="${x[0]}">${x[1]}</a>`).join('')}</nav>
+ <nav class="toc" aria-label="In this lesson">${[['l-why','Why'],['l-how','Method'],...((DRAW_LESSON[id]||[]).length?[['l-see','Drawings']]:[]),...(l.f||l.calc?[['l-num','Amounts']]:[]),['l-wrong','What goes wrong'],['l-pro','From the pass'],['l-drill','Drill']].map(x=>`<a href="#l-${id}" data-a="jump" data-id="${x[0]}">${x[1]}</a>`).join('')}</nav>
  <section class="sec first" id="l-why"><h2>Why it works</h2><div class="prose">${l.why.map(x=>`<p>${esc(x)}</p>`).join('')}</div></section>
  ${sec('l-how','The method',`<ol class="fsteps">${l.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`)}
+ ${(DRAW_LESSON[id]||[]).length?sec('l-see','See it drawn',drawAll(DRAW_LESSON[id])):''}
  ${l.table?`<div class="ltable">${table(l.table[0],l.table[1].map(r=>r)).replace(/<tr>(?:<td>[\s\S]*?<\/td>)+<\/tr>/g,row=>{let n=0;return row.replace(/<td>/g,()=>`<td data-l="${esc(l.table[0][n++])}">`)})}</div>`:''}
  ${l.f||l.calc?sec('l-num','Amounts',`<div class="formulas">${(l.f||[]).map(formulaHTML).join('')}${l.calc?`<div id="costBox">${costHTML()}</div>`:''}</div>`):''}
  ${l.cues?sec('l-cues',(l.ch||CUEH)[0],pairs(l.cues)):''}
