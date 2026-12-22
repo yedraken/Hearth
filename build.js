@@ -1,0 +1,9 @@
+/* Joins src/ into one page. docs/index.html is the website and the Android app's only asset. */
+const fs=require('fs'),path=require('path'),src=f=>fs.readFileSync(path.join(__dirname,'src',f),'utf8');
+const JS=['data-foods.js','data-recipes.js','data-guide.js','data-more.js','data-world.js','data-more2.js','data-tech.js','data-soups-lazy.js','data-taste.js','data-creators.js','data-baking.js','data-foundations.js','engine-data.js','engine.js','engine-views.js','wing-data.js','wing.js','wing-views.js','journal.js','mykitchen.js','app.js'].filter(f=>fs.existsSync(path.join(__dirname,'src',f)));
+const page=src('shell.html').replace('/*CSS*/',()=>src('style.css')).replace('/*JS*/',()=>JS.map(src).join('\n'));
+fs.mkdirSync(path.join(__dirname,'docs'),{recursive:true});fs.mkdirSync(path.join(__dirname,'dist'),{recursive:true});
+fs.writeFileSync(path.join(__dirname,'dist','larder-and-lab.html'),page);
+fs.writeFileSync(path.join(__dirname,'docs','index.html'),'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>\n'+page+'\n</body></html>\n');
+fs.writeFileSync(path.join(__dirname,'docs','.nojekyll'),'');
+console.log((page.length/1024).toFixed(0)+'KB');
