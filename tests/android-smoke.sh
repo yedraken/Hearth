@@ -24,7 +24,7 @@ for run in 1 2 3; do
 done
 adb logcat -d > log.txt
 if grep -q "ANR in com.larderlab.app" log.txt; then echo "::error::App froze: $(grep -A6 'ANR in com.larderlab.app' log.txt | tr '\n' ' ' | cut -c1-600)"; exit 1; fi
-if grep -q "FATAL EXCEPTION" log.txt; then echo "::error::App crashed: $(grep -A4 'FATAL EXCEPTION' log.txt | tr '\n' ' ' | cut -c1-600)"; exit 1; fi
+if grep -qE "Process: com.larderlab.app|Fatal signal.*larderlab|[Rr]ender(er)? process.*(crash|gone)" log.txt; then echo "::error::App crashed: $(grep -E -B1 -A5 'Process: com.larderlab.app|Fatal signal.*larderlab|[Rr]ender(er)? process.*(crash|gone)' log.txt | tr '\n' ' ' | cut -c1-700)"; exit 1; fi
 if grep -E "chromium.*(Uncaught|SyntaxError|TypeError|ReferenceError)" log.txt; then echo "::error::Page error: $(grep -E 'chromium.*(Uncaught|Error)' log.txt | head -2 | cut -c1-500)"; exit 1; fi
 if [ $ok -ne 1 ]; then
   touch ui.xml; adb exec-out screencap -p > screen.png
