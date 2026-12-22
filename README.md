@@ -14,7 +14,7 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 - **Wing it:** missing an ingredient? It works out what that ingredient was doing, and tells you if your stand-in can do the job, how much to use and what could go wrong. There's also a no-recipe mode, and practice questions.
 - **People over:** menus planned around vegetarians, vegans, allergies, time and budget, with one timeline for everything.
 - **Recipes:** 281 dishes, each with the reasons behind the method. Share any recipe or menu as a cookbook page that opens in any browser.
-- **Learn:** salt, fat, acid and heat, knife skills, techniques and a skill tree.
+- **Learn:** a 40-lesson professional course, from stocks and jus to butchery, pastry, plating and running a service. Each lesson has the reasoning, the method, faults and fixes, and a drill. Formulas scale to any amount. There are also basics, knife skills and a technique library.
 
 ## Adding AI
 
