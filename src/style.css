@@ -414,6 +414,7 @@ a.btn{text-decoration:none}.lesson .formula{max-width:34rem}.lesson .ltable{max-
 .d-dough{fill:#F1DDB4;stroke:#7D6235;stroke-width:1.4;stroke-linejoin:round}.d-dough~.d-l,.d-dough~.d-l2{stroke:#7D6235}.d-butter{fill:#F6D04E;stroke:#8E6E10;stroke-width:1.1}.d-fill{fill:#A8B86A;stroke:#5B6A2C;stroke-width:1.2}.d-bean{fill:#B9875A;stroke:#5E3C1E;stroke-width:.8}.d-plate{fill:#FDFCF8;stroke:#8A8478;stroke-width:1.6}.d-plate~.d-l2{stroke:#D5CFC2}.d-leaf2{fill:#7FA35A;stroke:#3F5D28;stroke-width:1}.d-sauce{fill:#8C2F22;stroke:#4F150D;stroke-width:1}.d-puree{fill:#F0C46A;stroke:#94701E;stroke-width:1}
 .d-n circle{fill:var(--flame);stroke:none}.d-n text{font:700 11px var(--body,sans-serif);text-anchor:middle;fill:#fff}
 .rhelp h2{margin:18px 0 8px}.rhelp .faults h3{font-size:1.08rem}.trims{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-top:10px}
+.kheard,.ktweak{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.chip.fixed{cursor:default}.answer .ideas{margin-top:4px;width:100%}.answer .vlead{font:400 1.3rem/1.45 var(--read)}.byhand{margin:18px 0}.feels{margin-top:2px}.answer>details{width:100%}
 /* Cookbook: serif headings, italic captions, hairline rules instead of boxes */
 body{font-synthesis:none}
 .page-h p,.lead,.sec>p,.hint,.card p,.idea p,.note,.rule p,.dl span,.why p,.r-head .headnote,.step .txt,.sn,.ings li,.mise,.tips,.verdict p,.big span,.fsteps li,.qs p,.elem p,.elev,.tcard span:not(.lvl),.mini span,.pday p,.panel>p,td,.rescue-item p,.sheet-h p,.cook-t,.drill span,.net,.foot{font-family:var(--read)}

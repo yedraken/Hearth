@@ -1,5 +1,14 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 2.3: the Ask box, rebuilt.** Type what's in the fridge and how you feel. It now:
+
+- **Understands feelings:** knackered, a rough day, ill, hungover, celebrating, skint, fussy kids and about 20 more, each with hand-picked dishes.
+- **Listens to dislikes:** "bored of chicken" or "I hate mushrooms" rules those out.
+- **Forgives spelling:** "spinich, brocoli and chese" works.
+- **Takes follow-ups:** "something quicker", "no aubergine" or "something else" changes the last answer. You can also tap to remove anything it heard wrong.
+- **Is honest:** if no recipe suits what you have, it tells you how to cook it without one.
+- **Handles real life:** leftovers, no oven, microwave only, air fryer, slow cooker, fish fingers, a jar of sauce, and "can I freeze this?"
+
 **New in 2.2:**
 
 - **83 new recipes**, 364 in all: Christmas trimmings and puddings, a dish for nearly everything the course teaches, and 37 more from around the world.

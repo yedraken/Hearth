@@ -9,7 +9,7 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 
 ## What it does
 
-- **Ask:** type something like "8 for Christmas dinner, 2 vegetarians, one nut allergy, £70". The built-in offline cook answers straight away. AI is an optional extra.
+- **Ask:** say what's in and how you feel, like "knackered, sausages, half a cabbage, no oven", or plan a party with "8 for Christmas dinner, 2 vegetarians, one nut allergy, £70". It understands moods, dislikes, leftovers, bad spelling and follow-ups. The built-in offline cook answers straight away. AI is an optional extra.
 - **Today:** say what your day is like, what's in the fridge and what you want to spend. You get three ideas: an easy one, a new one and one that teaches you a skill.
 - **Wing it:** missing an ingredient? It works out what that ingredient was doing, and tells you if your stand-in can do the job, how much to use and what could go wrong. There's also a no-recipe mode, and practice questions.
 - **People over:** menus planned around vegetarians, vegans, allergies, time and budget, with one timeline for everything.
