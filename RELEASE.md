@@ -1,5 +1,12 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**Fixed in 2.3.1: odd questions in the Ask box.**
+
+- One food on its own, like "brussel sprouts", always gets an answer now. It includes side dishes and quick ideas, for about 900 food names.
+- It knows far more foods, from quinoa and pearl barley to crumpets, black pudding and Quorn, and it stops mistaking them for other things.
+- If it doesn't know a word, it says so. If a food clashes with an allergy or diet, it tells you.
+- It also understands emoji, "sprouts for 6" and "leftover Christmas dinner".
+
 **New in 2.3: the Ask box, rebuilt.** Type what's in the fridge and how you feel. It now:
 
 - **Understands feelings:** knackered, a rough day, ill, hungover, celebrating, skint, fussy kids and about 20 more, each with hand-picked dishes.
