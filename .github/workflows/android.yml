@@ -6,7 +6,19 @@ on:
 permissions:
   contents: write
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - run: |
+          set -o pipefail
+          npm test 2>&1 | tee test.log || { echo "::error::$(tail -15 test.log | tr '\n' ' ' | cut -c1-800)"; exit 1; }
   apk:
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

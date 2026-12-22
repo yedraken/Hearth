@@ -1,6 +1,7 @@
 package com.larderlab.app;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
@@ -29,19 +30,37 @@ public class MainActivity extends Activity {
     public class Bridge {
         @JavascriptInterface
         public boolean save(String name, String data) {
+            return write(name, data) != null;
+        }
+
+        @JavascriptInterface
+        public boolean share(String name, String title, String data) {
+            Uri uri = write(name, data);
+            if (uri == null) return false;
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/html");
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.putExtra(Intent.EXTRA_SUBJECT, title);
+            send.setClipData(ClipData.newRawUri(title, uri));
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            runOnUiThread(() -> startActivity(Intent.createChooser(send, title)));
+            return true;
+        }
+
+        private Uri write(String name, String data) {
             String mime = name.endsWith(".md") ? "text/markdown" : "text/html";
             ContentValues v = new ContentValues();
             v.put(MediaStore.Downloads.DISPLAY_NAME, name);
             v.put(MediaStore.Downloads.MIME_TYPE, mime);
             ContentResolver cr = getContentResolver();
             Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
-            if (uri == null) return false;
+            if (uri == null) return null;
             try (OutputStream o = cr.openOutputStream(uri)) {
-                if (o == null) return false;
+                if (o == null) return null;
                 o.write(data.getBytes(StandardCharsets.UTF_8));
-                return true;
+                return uri;
             } catch (IOException e) {
-                return false;
+                return null;
             }
         }
 

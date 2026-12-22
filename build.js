@@ -1,7 +1,9 @@
 /* Joins src/ into one page. docs/index.html is the website and the Android app's only asset. */
 const fs=require('fs'),path=require('path'),src=f=>fs.readFileSync(path.join(__dirname,'src',f),'utf8');
-const JS=['data-foods.js','data-recipes.js','data-guide.js','data-more.js','data-world.js','data-more2.js','data-tech.js','data-soups-lazy.js','data-taste.js','data-creators.js','data-baking.js','data-foundations.js','engine-data.js','engine.js','engine-views.js','wing-data.js','wing.js','wing-views.js','journal.js','mykitchen.js','app.js'].filter(f=>fs.existsSync(path.join(__dirname,'src',f)));
-const page=src('shell.html').replace('/*CSS*/',()=>src('style.css')).replace('/*JS*/',()=>JS.map(src).join('\n'));
+const JS=['data-foods.js','data-recipes.js','data-guide.js','data-more.js','data-world.js','data-more2.js','data-tech.js','data-soups-lazy.js','data-taste.js','data-creators.js','data-baking.js','data-foundations.js','data-party.js','engine-data.js','engine.js','engine-views.js','wing-data.js','wing.js','wing-views.js','journal.js','mykitchen.js','share.js','app.js'].filter(f=>fs.existsSync(path.join(__dirname,'src',f)));
+const font=(f,fam,w,st='normal')=>`@font-face{font-family:"${fam}";font-weight:${w};font-style:${st};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname,'src','fonts',f+'.woff2')).toString('base64')}) format("woff2")}`;
+const FONTS='<style id="fonts">'+[font('young-serif','Young Serif','400'),font('source-serif','Source Serif 4','200 900'),font('source-serif-italic','Source Serif 4','200 900','italic'),font('instrument-sans','Instrument Sans','400 700')].join('\n')+'</style>';
+const page=src('shell.html').replace('<!--FONTS-->',()=>FONTS).replace('/*CSS*/',()=>src('style.css')).replace('/*JS*/',()=>JS.map(src).join('\n'));
 fs.mkdirSync(path.join(__dirname,'docs'),{recursive:true});fs.mkdirSync(path.join(__dirname,'dist'),{recursive:true});
 fs.writeFileSync(path.join(__dirname,'dist','larder-and-lab.html'),page);
 fs.writeFileSync(path.join(__dirname,'docs','index.html'),'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>\n'+page+'\n</body></html>\n');
