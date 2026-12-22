@@ -1,5 +1,14 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 2.4: lessons in depth, every recipe audited, and YouTube throughout.**
+
+- **Learn goes deeper:** all 40 lessons have worked sections, 107 in all, with amounts, timings, tables and tips. The mother sauces lesson now teaches all five, each with a scalable formula, steps, the sauces that come from it and how to fix it.
+- **Every recipe audited:** 121 more thin methods rewritten step by step. All 364 now say what to look for along the way, and what to do if it goes wrong.
+- **YouTube beside every recipe, technique and lesson:** 342 recipes have hand-picked videos of the dish or its closest match, and all have searches. "See it" links sit on the steps that are hard to picture, in cook mode too. There's a new Watch tab in Learn.
+- **Your own videos:** paste a YouTube link on any recipe, technique or lesson, with a start time if you like. Hide any pick you don't rate.
+
+Videos were chosen by title and belong to the people who made them. On the website they play in a small window over the recipe. In the Android app they open in YouTube. They need a connection. Everything else still works offline.
+
 **Fixed in 2.3.1: odd questions in the Ask box.**
 
 - One food on its own, like "brussel sprouts", always gets an answer now. It includes side dishes and quick ideas, for about 900 food names.

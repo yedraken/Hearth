@@ -1,7 +1,7 @@
 /* ENGINE: the algorithms behind ranking, search, planning, recommendations, skills, timing, nutrition, balance and checks. */
 const DAY_MS=864e5;
 /* Saved engine state */
-const ENGINE_KEYS=['ratings','cooked','plan','planOpt','dinner','noBasics','wing','avoid','life','party','chef','chefNotes'];
+const ENGINE_KEYS=['ratings','cooked','plan','planOpt','dinner','noBasics','wing','avoid','life','party','chef','chefNotes','vids','vhide'];
 function eSave(k,v){S[k]=v;store.set(k,v);if(LOG&&LOG.db){clearTimeout(eSave.t);eSave.t=setTimeout(()=>{try{LOG.db.doc('prefs/engine').set(Object.fromEntries(ENGINE_KEYS.map(x=>[x,S[x]])))}catch(e){}},600)}}
 function initEngine(){if(!LOG.db)return;try{LOG.db.doc('prefs/engine').onSnapshot(d=>{const x=d&&d.data&&d.data();if(x){ENGINE_KEYS.forEach(k=>{if(x[k]!==undefined&&x[k]!==null){S[k]=x[k];store.set(k,x[k])}});rerender()}},()=>{})}catch(e){}}
 

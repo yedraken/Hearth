@@ -13,8 +13,8 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 - **Today:** say what your day is like, what's in the fridge and what you want to spend. You get three ideas: an easy one, a new one and one that teaches you a skill.
 - **Wing it:** missing an ingredient? It works out what that ingredient was doing, and tells you if your stand-in can do the job, how much to use and what could go wrong. There's also a no-recipe mode, and practice questions.
 - **People over:** menus planned around vegetarians, vegans, allergies, time and budget, with one timeline for everything.
-- **Recipes:** 364 dishes, each with the reasons behind the method. About half also tell you what to look for, and how to fix what goes wrong. Share any recipe or menu as a cookbook page that opens in any browser.
-- **Learn:** a 40-lesson professional course, from stocks and jus to butchery, pastry, plating and running a service. Each lesson has the reasoning, the method, faults and fixes, and a drill. Formulas scale to any amount. There are also basics, knife skills, drawings and a technique library.
+- **Recipes:** 364 dishes, each with the reasons behind the method. All of them tell you what to look for, and how to fix what goes wrong. YouTube videos and searches sit beside the recipe and the tricky steps. Share any recipe or menu as a cookbook page that opens in any browser.
+- **Learn:** a 40-lesson professional course, from stocks and jus to butchery, pastry, plating and running a service. Each lesson has the reasoning, worked methods with amounts and timings, tables, videos, faults and fixes, and a drill. Formulas scale to any amount. There are also basics, knife skills, drawings and a technique library.
 
 ## Adding AI
 
@@ -27,7 +27,7 @@ Tap **Add AI** on the Today page, pick a provider, paste your key and tap **Conn
 
 ## Please note
 
-Calories, prices and swap verdicts are estimates. Allergy flags cover foods that *usually* contain an allergen, so always check the pack. The recipes haven't all been cook-tested.
+Calories, prices and swap verdicts are estimates. Allergy flags cover foods that *usually* contain an allergen, so always check the pack. The recipes haven't all been cook-tested. Videos were chosen from YouTube by title, not watched through, and may be removed by their owners. Videos on the website use YouTube's privacy-enhanced player, which loads only when you press play.
 
 ## Turn on the website
 
