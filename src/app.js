@@ -245,7 +245,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]'
   basket(){S.basket[k]=v;render(1)},
   save(){toggleSaved(id)},edopen(){S.ed={};S.sheet='editor';renderOverlays()},edcopy(){const r=R.find(x=>x.id===id);S.ed=r.mine?{...r.raw,id}:copyToEditor(r,'std');S.sheet='editor';renderOverlays()},edsave(){saveRecipe()},rdel(){S.delR=id;render(1)},rdelno(){S.delR=null;render(1)},rdelok(){deleteRecipe(id)},
   exportsaved(){exportSaved(k)},copysaved(){copyText(savedList().map(r=>recipeMd(r)).join('\n---\n\n'),'Saved recipes copied')},exportnotes(){saveFile('my-notes.md',notesMd())},copynotes(){copyText(notesMd(),'Notes copied')},copynote(){copyText(S.notes['r-'+id]||'','Note copied')},
-  logjump(){const c=document.getElementById('cooklog');c&&c.scrollIntoView()},exportopen(){S.expR=id;S.sheet='export';renderOverlays()},doexport(){runExport(k,id)},exportlog(){exportLog()},exportallmd(){saveFile('larder-and-lab-cookbook.md',cookbookMd())},
+  logjump(){const c=document.getElementById('cooklog');c&&c.scrollIntoView()},exportopen(){S.expR=id;S.sheet='export';renderOverlays()},doexport(){runExport(k,id)},exportlog(){exportLog()},exportallmd(){saveFile('hearth-cookbook.md',cookbookMd())},
   lognote(){addEntry(id,[])},logdel(){S.logDel=id;render(1)},logdelno(){S.logDel=null;render(1)},logdelok(){delEntry(id)},
   tech(){e.preventDefault();e.stopPropagation();S.tech=id;S.sheet='tech';renderOverlays();const c=$('#overlay .x');c&&c.focus()},tlevel(){S.tlevel=+v;render(1)},
   pick(){S.picks=S.picks.includes(v)?S.picks.filter(x=>x!==v):[...S.picks,v];render(1)},pickclear(){S.picks=[];S.pickAll=false;render(1)},pickall(){S.pickAll=el.checked;render(1)},pgroup(){S.pickGroup=+v;render(1)},

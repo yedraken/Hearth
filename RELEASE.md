@@ -1,4 +1,6 @@
-**To install:** download `larder-and-lab.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
+**To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
+
+**New name:** Larder & Lab is now Hearth. It installs over version 2.0.0 and keeps your data.
 
 New in version 2:
 

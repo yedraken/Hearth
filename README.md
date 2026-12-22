@@ -1,10 +1,10 @@
 # Hearth
 
-**Larder & Lab** is a cooking app that thinks like a friend who went to culinary school. It looks at what you've got, your budget, your day and who's coming, then tells you what to cook and why it works.
+A cooking app that thinks like a friend who went to culinary school. It looks at what you've got, your budget, your day and who's coming, then tells you what to cook and why it works.
 
 ## Get it
 
-- **Android app:** download `larder-and-lab.apk` from the [latest release](https://github.com/yedraken/Hearth/releases/latest), open it on your phone and allow "Install unknown apps". It needs Android 10 or newer, and works offline. Internet is only used if you add AI.
+- **Android app:** download `hearth.apk` from the [latest release](https://github.com/yedraken/Hearth/releases/latest), open it on your phone and allow "Install unknown apps". It needs Android 10 or newer, and works offline. Internet is only used if you add AI.
 - **Website:** [yedraken.github.io/Hearth](https://yedraken.github.io/Hearth/), once GitHub Pages is on (see below). You can also download [`docs/index.html`](docs/index.html) and open it in any browser. The whole app is that one file.
 
 ## What it does
@@ -34,6 +34,8 @@ Calories, prices and swap verdicts are estimates. Allergy flags cover foods that
 In this repository, open **Settings > Pages**. Under **Branch**, choose `main` and `/docs`, then **Save**. It goes live in a minute or two.
 
 ## Change it
+
+The app used to be called Larder & Lab. Its internal Android ID is still `com.larderlab.app`, so updates install over older copies and keep your data.
 
 The source is in `src/`. With [Node.js](https://nodejs.org) installed:
 

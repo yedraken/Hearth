@@ -5,7 +5,7 @@ const font=(f,fam,w,st='normal')=>`@font-face{font-family:"${fam}";font-weight:$
 const FONTS='<style id="fonts">'+[font('young-serif','Young Serif','400'),font('source-serif','Source Serif 4','200 900'),font('source-serif-italic','Source Serif 4','200 900','italic'),font('instrument-sans','Instrument Sans','400 700')].join('\n')+'</style>';
 const page=src('shell.html').replace('<!--FONTS-->',()=>FONTS).replace('/*CSS*/',()=>src('style.css')).replace('/*JS*/',()=>JS.map(src).join('\n'));
 fs.mkdirSync(path.join(__dirname,'docs'),{recursive:true});fs.mkdirSync(path.join(__dirname,'dist'),{recursive:true});
-fs.writeFileSync(path.join(__dirname,'dist','larder-and-lab.html'),page);
+fs.writeFileSync(path.join(__dirname,'dist','hearth.html'),page);
 fs.writeFileSync(path.join(__dirname,'docs','index.html'),'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>\n'+page+'\n</body></html>\n');
 fs.writeFileSync(path.join(__dirname,'docs','.nojekyll'),'');
 console.log((page.length/1024).toFixed(0)+'KB');
