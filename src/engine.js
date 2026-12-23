@@ -1,7 +1,7 @@
 /* ENGINE: the algorithms behind ranking, search, planning, recommendations, skills, timing, nutrition, balance and checks. */
 const DAY_MS=864e5;
 /* Saved engine state */
-const ENGINE_KEYS=['ratings','cooked','plan','planOpt','dinner','noBasics','wing','avoid','life','party','chef','chefNotes','vids','vhide','fb','taste','stock'];
+const ENGINE_KEYS=['ratings','cooked','plan','planOpt','dinner','noBasics','wing','avoid','life','party','chef','chefNotes','vids','vhide','fb','taste','stock','runs','ktest','palate','chain','fade','heart'];
 function eSave(k,v){S[k]=v;store.set(k,v);if(LOG&&LOG.db){clearTimeout(eSave.t);eSave.t=setTimeout(()=>{try{LOG.db.doc('prefs/engine').set(Object.fromEntries(ENGINE_KEYS.map(x=>[x,S[x]])))}catch(e){}},600)}}
 function initEngine(){if(!LOG.db)return;try{LOG.db.doc('prefs/engine').onSnapshot(d=>{const x=d&&d.data&&d.data();if(x){ENGINE_KEYS.forEach(k=>{if(x[k]!==undefined&&x[k]!==null){S[k]=x[k];store.set(k,x[k])}});rerender()}},()=>{})}catch(e){}}
 
@@ -87,7 +87,7 @@ function dinnerTimeline(ids){const rs=ids.map(id=>R.find(x=>x.id===id)).filter(B
  const warn=[],ovens=rs.map(r=>{const m=r.steps.flatMap(s=>[...s[2].matchAll(/\{oven:(\d+)\}/g)].map(x=>+x[1]));const span=tasks.filter(x=>x.r===r&&x.r.steps[x.i][0]==='oven');return{r,m,from:span.length?Math.max(...span.map(x=>x.before)):0,to:span.length?Math.min(...span.map(x=>x.end)):0,used:span.length>0}}).filter(o=>o.used&&o.m.length);
  for(let i=0;i<ovens.length;i++)for(let k=i+1;k<ovens.length;k++){const a=ovens[i],b=ovens[k],x=Math.max(...a.m),y=Math.max(...b.m);if(Math.abs(x-y)>15&&a.from>b.to&&b.from>a.to)warn.push(`${a.r.title} and ${b.r.title} both need the oven at different temperatures. Cook the longer one first, or set a middle temperature and check them early.`)}
  let peak=0;for(const t of tasks){if(!['low','medlow','med','medhigh','high'].includes(t.r.steps[t.i][0]))continue;const c=tasks.filter(x=>['low','medlow','med','medhigh','high'].includes(x.r.steps[x.i][0])&&x.before>t.end&&x.end<t.before).length;peak=Math.max(peak,c)}if(peak>4)warn.push(`This needs ${peak} rings at once. Check your hob, or start one dish earlier.`);
- const holds=rs.filter(r=>tasks.find(x=>x.r===r).hold>0).map(r=>({r,mins:tasks.find(x=>x.r===r).hold}));return{tasks,warn,holds,prep:rs.reduce((n,r)=>n+timing(r).ready,0),total:tasks.length?tasks[0].before+rs.reduce((n,r)=>n+timing(r).ready,0):0}}
+ const holds=rs.filter(r=>tasks.find(x=>x.r===r).hold>0).map(r=>({r,mins:tasks.find(x=>x.r===r).hold}));return{tasks,warn,holds,prep:rs.reduce((n,r)=>n+schedule(r).ready,0),total:tasks.length?tasks[0].before+rs.reduce((n,r)=>n+schedule(r).ready,0):0}}
 
 /* 7. NUTRITION: oil left in the pan, fibre, saturated fat and 5-a-day */
 const FRY_FATS=new Set(['oil','olive','butter','sesame']);

@@ -21,7 +21,7 @@ function stockParse(text){const got=[],no=[];text.replace(/\band\b|&/gi,',').spl
  if(/^k/.test(u)||/^l/.test(u))q*=1000;got.push([id,u?q:q&&food(id).each?q*food(id).each[1]:q?q*usualAmount(id):usualAmount(id)])});return{got,no}}
 /* Cooking takes food off the list. Kept in S.took, so it can be put back. */
 function stockCook(id){const r=R.find(x=>x.id===id);S.took=null;if(!r||r.mine&&r.partial===r.ing.length)return;const mode=r[S.mode]?S.mode:'std',sc=(S.serves[id]||r.base)/r.base,was=[],next={...S.stock};
- ingredients(r,mode).forEach(x=>{const s=next[x.id];if(!s||!stockOk(x.id))return;const g=grams(food(x.id),x.q,x.u)*sc,left=s.g-g;was.push([x.id,s,Math.min(g,s.g)]);if(left<Math.max(8,usualAmount(x.id)*.06))delete next[x.id];else next[x.id]={...s,g:Math.round(left)}});
+ ingC(r,mode).forEach(x=>{const s=next[x.id];if(!s||x.skip||!stockOk(x.id))return;const g=grams(food(x.id),x.q,x.u)*sc,left=s.g-g;was.push([x.id,s,Math.min(g,s.g)]);if(left<Math.max(8,usualAmount(x.id)*.06))delete next[x.id];else next[x.id]={...s,g:Math.round(left)}});
  if(was.length){S.took={id,was};eSave('stock',next)}}
 const tookHTML=id=>S.took&&S.took.id===id?`<div class="note"><b>Taken off your kitchen list:</b> ${esc(listOf(S.took.was.map(x=>`${stockAmt(x[0],x[2])} ${lc1(stockName(x[0]))}`)))}. <button class="link" data-a="stundo">Put it back</button></div>`:'';
 /* Dinner from what's in, soonest dates first */

@@ -1,5 +1,14 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 3.0: Hearth learns how you cook.**
+
+- **Your real speed.** Cook mode now starts with a Get ready screen and times each step. After a cook it tells you how long it took, and every recipe time shifts to fit you. Oven and simmering times stay put. If you only flick through, or get interrupted, it doesn't count.
+- **Your oven and hob.** Three short tests in My kitchen: how fast a litre boils, how true your oven is (with a thermometer, or a spoon of sugar), and which shelf browns best. Oven settings, water times and notes on each step then match your kitchen. Recipes you share keep the normal settings.
+- **Train your palate,** in Learn > Taste. Ten small tastings, about five minutes each, such as four cups of the same soup. Recipes point you to one that suits what you're making. There's a table for "what's wrong with it?" too.
+- **"Is it done?" by photo.** Take a picture of the pan, and the AI you've connected compares it with what the step should look like. Without AI, it puts your photo next to the signs. It only judges looks, never whether meat is safe. You need a model that can read pictures.
+- **Cook once, eat three ways,** in Plan. Nine plans, such as roast chicken, then ramen from the bones, then tortilla soup. The first recipe grows to cover all three, the shopping list leaves out what you'll already have, and the leftovers go on your kitchen list with a date.
+- **Recipes that fade.** Your third time cooking something, you get the key moments. By your fifth, it's hidden, and you try to remember. You can peek, or switch back, and safety lines never disappear. Baking always keeps its amounts.
+
 **New in 2.9: the equipment guide, filled out.**
 
 - **127 pieces of kit, up from 53,** and all of it on the page. Pots, blenders, processors and the rest used to be hidden behind buttons.
