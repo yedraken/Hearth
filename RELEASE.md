@@ -1,5 +1,14 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 2.8: an equipment guide, and vegetables as the main event.**
+
+- **Equipment, in Learn:** 53 things from frying pans to air fryers, each with what it's best for, the good, the not so good, what to look for, how to look after it and what to use instead. There's a list of what to buy in order, a side-by-side of the four main frying pans, and a list of things not to bother with.
+- **Tick what you own,** and recipes tell you what to use when you're missing something. Every recipe links to the kit it needs.
+- **29 new plant-based dishes,** inspired by the kind of food Alfie Steiner (Alfie Cooks) is known for: Turkish-style pasta with tofu mince, sweetcorn tom kha, shawarma salad, cauliflower steak, mushroom gyros, firecracker ramen, tofu tikka masala, and Christmas sides like miso onion gravy. The recipes are written for Hearth, not copied from his. Hearth isn't connected to him.
+- **A new lesson, Make vegetables the main event:** crisp tofu, creamy sauces with no cream, and cooking big vegetables like meat.
+- **Ask about kit:** "what pan should I buy?" and "is non-stick safe?" now get proper answers.
+- **Nine more plating guides,** 83 in all.
+
 **New in 2.7: honest times, and plating like a restaurant.**
 
 - **Times are realistic now.** They used to count only the cooking. They now include getting things out, weighing, chopping, heating the oven, boiling the water, browning in batches, shaping and dishing up. Every recipe starts with a "Get ready" step. Cooking for more people adds chopping time. They're still estimates, for a home cook who isn't rushing.

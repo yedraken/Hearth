@@ -141,7 +141,7 @@ const CHEFS = [
  ['French Cooking Academy','Classical sauces and pan work for home cooks.'],
  ['Adam Byatt','Generous, big-table cooking with confident roasting.'],
  ['Andy Cooks','Punchy, fast weekday flavour.'],
- ['Alfie Cooks','Alfie Steiner’s bold vegan cooking and big-sauce vegetable dishes.']
+ ['Alfie Cooks','Alfie Steiner’s bold plant-based cooking: tofu mince, garlicky yoghurt, proper salads and miso-rich soups. 29 dishes here start from his kind of idea.']
 ];
 
 const CRAFT = {

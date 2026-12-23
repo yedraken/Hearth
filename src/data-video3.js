@@ -114,6 +114,41 @@ const VSET3={};Object.assign(VSET3,{
  'fattoush':'v9m1vFbi7Gw How to make fattoush ;; 2VwJwYxK5IM Lebanese fattoush salad',
  'pasta-limone':'o1x9lvedy1I Spaghetti al limone, Vincenzo’s Plate ;; Ev3pFgTxZVg Spaghetti al limone, The Pasta Queen',
  'masala-omelette':'QAzM2CIS_5Q Indian masala omelette, Whisk Affair ;; mcuSEjtakq0 Indian masala omelette',
- 'beef-stew-dumplings':'rEPUFMJhX9c British beef stew with dumplings ;; 22FRtT7IK-Q English beef stew with suet dumplings'
+ 'beef-stew-dumplings':'rEPUFMJhX9c British beef stew with dumplings ;; 22FRtT7IK-Q English beef stew with suet dumplings',
+ 'turkish-tofu-pasta':'GHPeVD16PrU Viral Turkish pasta, made vegan ;; sGqyau1PeaQ Turkish-style pasta with tofu mince',
+ 'sweetcorn-tom-kha':'UxomXDRtmNA Vegan tom kha soup ;; sE-OXAreO8c Vegan tom kha, Thai coconut soup',
+ 'tofu-shawarma-salad':'fv1yV_MeeMg Shaved tofu shawarma ;; U-2QI-Tfa18 Tofu shawarma',
+ 'banh-mi-salad':'J43Kis3nq54 Bánh mì salad with tofu ;; u_wRAtUYHWI Tofu bánh mì bowls',
+ 'burrito-tofu-salad':'PffQDd-9uTk Shredded tofu burrito bowls ;; IhWX9eFPcv8 Sofritas-style tofu',
+ 'crispy-rice-sushi-salad':'8-JH-VZ1YxM Crispy rice salad with cucumber and edamame ;; MiNB73VEsZw Crispy rice and cucumber salad',
+ 'tamarind-noodle-salad':'6IfP2-OCdYA Vegan pad Thai with tofu ;; T9Y46wvzjSg Vegetarian pad Thai with tofu',
+ 'smashed-potato-salad':'qsCd8X4uxvk Crispy smashed potato salad ;; dAipbZ0T_Bw Smashed potato salad',
+ 'mango-tofu-skewers':'kZWKHW-u2Qo Mango glazed tofu skewers ;; ueoE8UFdSAA Tofu skewers with mango peanut sauce',
+ 'sweetcorn-chilli-gnocchi':'52gAbO61FCQ Creamy pan gnocchi ;; bJfXNwQswaU Creamy gnocchi',
+ 'firecracker-ramen':'8M68njS_c1A Vegan chilli garlic ramen from scratch ;; UOhd7t4i27c Homemade spicy ramen with tofu',
+ 'peanut-miso-ramen':'BxvUFF_xFV0 Peanut butter ramen ;; Isgt5L2bvHo Creamy peanut miso ramen, BOSH!',
+ 'tomato-harissa-soup':'JqZZzq0tkVE Chickpea harissa soup ;; BYtKSfKHL7s Oven-baked harissa chickpeas',
+ 'white-bean-artichoke-soup':'Pj3GR7b-s7s Creamy white bean soup with kale, Rainbow Plant Life ;; BRTRwNsM9yg Tuscan white bean soup',
+ 'green-goddess-soup':'MGbFkWXQk6E Vegan green goddess soup ;; q8l1VHywYow Green goddess soup with peas and broccoli',
+ 'cauli-steak-chimichurri':'1rrCthODAHM Cauliflower steaks with chimichurri ;; KmMwcfe8B5g Cauliflower steak with chimichurri and butter beans',
+ 'oyster-mushroom-gyros':'ReHGUUCrULc Gyros with crispy oyster mushrooms ;; bZUyDtNYvAQ Mushroom gyros, Vegan Richa',
+ 'harissa-cauli-flatbreads':'uia1eEg-tgA Harissa roasted cauliflower ;; YeHpf45rGsw Harissa cauliflower with tahini yoghurt',
+ 'harissa-beans-toast':'HWTMwTGSZ8E One-pot creamy harissa butter beans ;; KAslN16w3uM Harissa butter beans',
+ 'tofu-tikka-masala':'WLmO6wGdg0U Tofu tikka masala, The Plant Based School ;; g98l1_C8l2E Vegan tofu tikka masala',
+ 'kashke-bademjan':'6iwNDBxr5V0 Kashk-e bademjan ;; ZYVP0MSJC5g Vegan kashke bademjan',
+ 'squash-silken-pasta':'d8ANfMDLYgo Silken tofu pasta sauce ;; naYV69rtt8M Creamy roast squash pasta, Deliciously Ella',
+ 'dumpling-noodle-soup':'sCAQQwXSAj4 Vegan dumpling noodle soup ;; cwgsdYlzxos Dumpling soup',
+ 'miso-onion-gravy':'wP5sNsJmxN4 Miso gravy ;; 5rLuZ7LynmU Vegan onion gravy',
+ 'balsamic-cabbage-wedges':'T4qPPsQ8be4 Balsamic roasted cabbage ;; Hc_1GbeuFBc Roasted cabbage wedges',
+ 'creamy-miso-leeks':'_fcEjoq4SA8 Miso braised leeks ;; T-j1Ni_IPvE Leeks with miso glaze',
+ 'crispy-sprout-salad':'Ww6gK4lJTK8 Roasted and shaved sprout salad ;; nSz_da6LbGU Crispy warm sprout salad',
+ 'chestnut-hummus-mushrooms':'LGWjxQUJc0k King oyster mushroom “scallops” ;; yetFKfIl0KQ Seared king oyster mushrooms',
+ 'muhammara':'me8E-624KE0 Muhammara, red pepper and walnut dip ;; DRPJBcKc_f8 Muhammara dip'
 });
 Object.entries(VSET3).forEach(([id,s])=>{VID['d-'+id]=vRow(s);const old=(VR[id]||'').split(' ').filter(Boolean);VR[id]=['d-'+id,...old.filter(k=>k!=='d-'+id)].slice(0,3).join(' ');VNEAR.delete(id);if(!VSAME.includes(id))VSAME.push(id)});
+
+/* These are the nearest I could find, not the same dish */
+['sweetcorn-chilli-gnocchi','tomato-harissa-soup','chestnut-hummus-mushrooms','squash-silken-pasta'].forEach(id=>{const i=VSAME.indexOf(id);if(i>=0)VSAME.splice(i,1);VNEAR.add(id)});
+Object.assign(VID,{panscompared:vRow('qYrfW0kJacQ Cookware materials compared, with test results, Prudent Reviews ;; 7KJxk04MZv8 Non-stick, cast iron, carbon steel and stainless compared'),seasonpan:vRow('w1s1wyd48j0 How to season a pan ;; pJ0H6bbfwMI How to season carbon steel, Made In'),kitwant:vRow('ZW1BVAAp04Y 11 kitchen tools worth having, America’s Test Kitchen ;; WjWaaiMiGxI 10 kitchen essentials, with Mike from Pro Home Cooks')});
+VSET.push(['Equipment',['panscompared','seasonpan','kitwant']]);
+LV.vegmain=['d-turkish-tofu-pasta','d-oyster-mushroom-gyros','d-cauli-steak-chimichurri'];
