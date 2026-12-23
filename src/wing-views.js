@@ -1,6 +1,6 @@
 /* TODAY, WING IT AND PARTY VIEWS */
 /* Your week shapes what's sensible to cook */
-const LIFE={long:['Long day','Up to 30 minutes, and little of it hands-on.',30,18],normal:['Normal day','Up to 45 minutes.',45,35],home:['Working from home','Something can simmer while you work.',150,25],off:['Day off','Time to try something bigger.',240,90]};
+const LIFE={long:['Long day','Up to 40 minutes, chopping included.',40,28],normal:['Normal day','Up to an hour, chopping included.',60,48],home:['Working from home','Something can simmer while you work.',180,42],off:['Day off','Time to try something bigger.',270,130]};
 const lifeOf=i=>S.life.days[i]||'normal',dayIdx=(add=0)=>(new Date().getDay()+6+add)%7;
 const dayType=()=>S.dayNow||lifeOf(dayIdx());
 const reheats=r=>/stew|curry|soup|chilli|chili|dal|ragu|ragù|bolognese|pie|bake|casserole|tagine|goulash|jollof|channa|masala|traybake|meatball/i.test(r.title)&&!['Baking','Sweet'].includes(r.course);

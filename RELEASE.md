@@ -1,5 +1,13 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 2.7: honest times, and plating like a restaurant.**
+
+- **Times are realistic now.** They used to count only the cooking. They now include getting things out, weighing, chopping, heating the oven, boiling the water, browning in batches, shaping and dishing up. Every recipe starts with a "Get ready" step. Cooking for more people adds chopping time. They're still estimates, for a home cook who isn't rushing.
+- **Overnight jobs count too,** such as soaking salt cod or marinating a chicken.
+- **"Plate it like a restaurant" on 74 fancier dishes.** A plate builds up stage by stage: what goes down first, where the meat sits, where the sauce goes, and what to leave off. It's on the last step of cook mode too.
+- **A Plating guide in Learn:** the same dinner plated two ways, six layouts to copy, how to do a swoosh or a quenelle, and which plate to use.
+- **The drawings of every dish are gone.** Recipe pictures are now only your own photos.
+
 **Fixed in 2.6.1:** on the website, videos now open in YouTube. The small pop-up player often failed to load. The Android app already worked this way.
 
 **New in 2.6: timers you can trust, hands-free cooking, and a kitchen that remembers.**
@@ -10,7 +18,6 @@
 - **It learns:** after you cook, say if it was too salty, too spicy, too much or too slow. That recipe changes for next time, tells you what it changed, and lets you undo it. If it spots a pattern, it offers to change everything.
 - **Backup:** one file with your notes, recipes, photos and settings. It opens in the app, the website and the Claude version.
 - **67 new recipes, 431 in all:** 16 breakfasts, 18 desserts and bakes, quick dinners, and more from the Philippines, Cuba, Argentina, Brazil, Peru, Venezuela, Colombia, Ethiopia, Georgia, South Africa, Portugal, Austria, Sweden, Turkey, Australia and New Zealand.
-- **A picture for every recipe:** drawn from its ingredients, until you add your own photo.
 - **Videos:** every recipe now has a hand-picked one. About 80 still show the closest match instead of the exact dish, and say so.
 
 **Fixed: your AI key.** Earlier Android versions said the key stayed on your phone, but Android's own backup could have copied it to your Google account. It's now encrypted on the phone, and left out of that backup. If you saved a key in an older version, consider replacing it with a new one from your provider.

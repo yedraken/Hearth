@@ -140,7 +140,7 @@ const R = [
  drink:'Dry Chenin Blanc. Orchard fruit suits pork and pickles.',plant:'The sauce suits a thick roast cauliflower steak. Use vegan butter and vegetable stock.'},
 
 {id:'beans-toast',hero:['beans'],title:'Crisp pancetta and rosemary beans on toast',after:'Adam Byatt',ctx:'SOLO',base:1,max:4,
- sum:'A 12-minute dinner. Starchy bean liquid and rendered fat make a sauce with no cream.',
+ sum:'A quick dinner. Starchy bean liquid and rendered fat make a sauce with no cream.',
  why:'Bean liquid carries starch and protein. Boil it with fat and a spoonful of crushed beans, and the mix thickens and holds together.',
  kit:'Small frying pan and a fork.',
  crowd:'Scales in a straight line. Use a wider pan so the liquid reduces at the same rate.',
@@ -287,7 +287,7 @@ const R = [
  drink:'Cold lager, or an off-dry Riesling.'},
 
 {id:'chickpea-stew',hero:['chickpeas'],title:'Smoky chickpea and spinach stew',after:'Alfie Cooks × Kenji López-Alt',ctx:'SOLO',base:2,max:4,
- sum:'A pantry dinner in about 20 minutes. Tin liquid thickens it, and frying the paste first adds depth.',
+ sum:'A pantry dinner. Tin liquid thickens it, and frying the paste first adds depth.',
  why:'Frying tomato purée and paprika in oil cooks off rawness and carries fat-soluble flavour through the stew. Tinned chickpeas are already fully cooked, so they only need heating and a few minutes to absorb flavour.',
  kit:'Medium saucepan or deep frying pan.',
  crowd:'Scales well. Add 5 minutes’ simmering for a double batch.',

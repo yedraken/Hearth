@@ -26,7 +26,7 @@ function vLesson(id){const l=lessonOf(id),i=lessonNo(id)-1,p=partOf(l.part),st=c
  ${sec('l-how','The method',`<ol class="fsteps">${l.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`)}
  ${sec('l-watch','Watch it done',watchLesson(l))}
  ${DEEP[id]?sec('l-deep','Step by step',(used=>DEEP[id].map(d=>deepHTML(d,used,id)).join(''))(new Set())):''}
- ${(DRAW_LESSON[id]||[]).length?sec('l-see','See it drawn',drawAll(DRAW_LESSON[id])):''}
+ ${id==='plating'?`<section class="sec"><button class="btn" data-a="learn" data-v="plate">See the plates drawn, step by step</button></section>`:''}${(DRAW_LESSON[id]||[]).length?sec('l-see','See it drawn',drawAll(DRAW_LESSON[id])):''}
  ${l.table?`<div class="ltable">${table(l.table[0],l.table[1].map(r=>r)).replace(/<tr>(?:<td>[\s\S]*?<\/td>)+<\/tr>/g,row=>{let n=0;return row.replace(/<td>/g,()=>`<td data-l="${esc(l.table[0][n++])}">`)})}</div>`:''}
  ${(l.f||[]).some(f=>!(DEEP[id]||[]).some(d=>d.f===f))||l.calc?sec('l-num','Amounts',`<div class="formulas">${(l.f||[]).filter(f=>!(DEEP[id]||[]).some(d=>d.f===f)).map(formulaHTML).join('')}${l.calc?`<div id="costBox">${costHTML()}</div>`:''}</div>`):''}
  ${l.cues?sec('l-cues',(l.ch||CUEH)[0],pairs(l.cues)):''}

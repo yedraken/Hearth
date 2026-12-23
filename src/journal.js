@@ -40,11 +40,11 @@ function vJournal(){const g=S.journal,done=new Set(g.map(e=>e.recipe)).size;retu
 
 /* EXPORT */
 const clean=h=>h.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
-function recipeMd(r,mode='std',serves){serves=serves||S.serves[r.id]||r.base;const n=nutrition(r,mode),sc=serves/r.base,sched=schedule(r),L=[];
- L.push('# '+r.title,'');L.push(`**Cuisine:** ${r.cuisine}  `);if(r.after)L.push(`**After:** ${r.after}  `);L.push(`**Serves:** ${serves}  `,`**Time:** ${fmtTime(sched.total)} (${handsOn(r)} min hands-on)  `,`**Version:** ${{std:'Standard',lean:'Lean',bulk:'Bulk'}[mode]}, about ${Math.round(n.kcal)} kcal, ${Math.round(n.p)}g protein, ${Math.round(n.c)}g carbs, ${Math.round(n.f)}g fat a portion`,'');
+function recipeMd(r,mode='std',serves){serves=serves||S.serves[r.id]||r.base;const n=nutrition(r,mode),sc=serves/r.base,sched=schedule(r,sc),L=[];
+ L.push('# '+r.title,'');L.push(`**Cuisine:** ${r.cuisine}  `);if(r.after)L.push(`**After:** ${r.after}  `);L.push(`**Serves:** ${serves}  `,`**Time:** ${fmtTime(sched.total)} including chopping (${fmtTime(roundTime(handsOn(r)))} hands-on)  `,`**Version:** ${{std:'Standard',lean:'Lean',bulk:'Bulk'}[mode]}, about ${Math.round(n.kcal)} kcal, ${Math.round(n.p)}g protein, ${Math.round(n.c)}g carbs, ${Math.round(n.f)}g fat a portion`,'');
  L.push(r.sum,'');if(r.why)L.push('> **The science:** '+r.why,'');L.push('## Ingredients','');ingredients(r,mode).forEach(x=>{const f=food(x.id);L.push('- '+ingText(x,f,roundQty(x.q*sc,x.u))+(x.prep?` (${x.prep})`:''))});L.push('');
  if(r.mise.length){L.push('## Before you start','');r.mise.forEach(m=>L.push('- '+m));L.push('')}
- L.push('## Method','');const notes=stepNotes(r,mode);r.steps.forEach((s,i)=>{L.push(`${i+1}. **${HEAT[s[0]][0]}.** ${clean(fill(r,s[2],mode,serves))}`);const o=notes[i];if(o.why)L.push(`   - *Why it works:* ${o.why}`);if(o.tip)L.push(`   - *Flavour tip:* ${o.tip}`);if(o.check)L.push(`   - *Taste check:* ${o.check}`)});L.push('');
+ L.push('## Method','');const notes=stepNotes(r,mode);r.steps.forEach((s,i)=>{L.push(`${i+1}. **${HEAT[s[0]][0]}.** ${clean(fill(r,s[2],mode,serves))}`);const o=notes[i];if(o.why)L.push(`   - *Why it works:* ${o.why}`);if(o.tip)L.push(`   - *Flavour tip:* ${o.tip}`);if(o.check)L.push(`   - *Taste check:* ${o.check}`)});L.push('');if(PLATING[r.id]){const p=PLATING[r.id];L.push('## Plate it like a restaurant','',p[2],'');p[3].forEach((x,i)=>L.push(`${i+1}. ${x[1]}`));L.push('',`**Leave off:** ${p[4]}`,'')}
  if(r.look){L.push('## What to look for','');r.look.forEach(x=>L.push('- '+x));L.push('')}if(r.fix){L.push('## If it goes wrong','');r.fix.forEach(x=>L.push(`- **${x[0]}:** ${x[1]}`));L.push('')}
  L.push(...recipeVidMd(r));
  if(mode!=='std'&&r[mode]&&r[mode].note)L.push(`**${mode==='lean'?'Lean':'Bulk'} changes:** ${r[mode].note}`,'');
