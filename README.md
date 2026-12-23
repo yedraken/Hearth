@@ -37,7 +37,7 @@ The Android app asks for two things when you first need them: notifications, for
 
 ## Please note
 
-Calories, prices and swap verdicts are estimates. Allergy flags cover foods that *usually* contain an allergen, so always check the pack. The recipes haven't all been cook-tested. Videos were chosen from YouTube by title, not watched through, and may be removed by their owners. Videos on the website use YouTube's privacy-enhanced player, which loads only when you press play.
+Calories, prices and swap verdicts are estimates. Allergy flags cover foods that *usually* contain an allergen, so always check the pack. The recipes haven't all been cook-tested. Videos were chosen from YouTube by title, not watched through, and may be removed by their owners. They open in YouTube, and YouTube loads nothing until you tap one.
 
 ## Turn on the website
 

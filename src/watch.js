@@ -1,12 +1,11 @@
 /* WATCH: YouTube beside every recipe, step, technique and lesson */
 const YT=/^[\w-]{11}$/,ytUrl=(id,t)=>`https://www.youtube.com/watch?v=${id}${t?`&t=${t}s`:''}`,ytFind=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
-/* A published page can't hold a YouTube player, and nor can a saved file. There, videos open in YouTube.
-   The Android app hands over to the YouTube app, so no outside page ever loads next to its file and key bridge. */
-const canPlay=()=>location.protocol==='https:'&&!inArtifact()&&!window.AndroidBridge;
+/* Videos open in YouTube, on every version. An embedded player fails too often: inside previews, saved files,
+   and for videos whose owners block embedding or need a sign-in. */
 const dishName=r=>VNAME[r.id]||r.title.replace(/\s*\(.*?\)/g,'').replace(/-style\b/g,'').split(/ with | on /)[0];
 const vidsOf=keys=>{const out=[],seen=new Set();(keys||'').split(' ').filter(Boolean).forEach(k=>(VID[k]||[]).forEach(v=>{if(!S.vhide.includes(v[0])&&!seen.has(v[0])){seen.add(v[0]);out.push(v)}}));return out};
 const PLAYI='<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
-const vLink=(id,title,t,sub)=>`<a class="vid" href="${ytUrl(id,t)}" target="_blank" rel="noopener" data-a="vplay" data-id="${id}" data-v="${t||0}" data-k="${esc(title)}">${PLAYI}<span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></a>`;
+const vLink=(id,title,t,sub)=>`<a class="vid" href="${ytUrl(id,t)}" target="_blank" rel="noopener" data-id="${id}">${PLAYI}<span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></a>`;
 const vFind=(q,label)=>`<a class="vfind" href="${ytFind(q)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 const mineOf=k=>(S.vids[k]||[]);
 function mineHTML(k){const l=mineOf(k);return `${l.map((v,i)=>`<div class="vmine">${vLink(v.id,v.n||'My video',v.t,'Yours'+(v.t?`, from ${Math.floor(v.t/60)}:${String(v.t%60).padStart(2,'0')}`:''))}<button class="link" data-a="vdel" data-k="${k}" data-v="${i}">Remove</button></div>`).join('')}${S.vadd===k?`<div class="vadd"><label class="label" for="vurl">YouTube link</label><input class="search" id="vurl" type="url" placeholder="https://youtu.be/…  add ?t=95 to start at 1:35" autocomplete="off"><label class="label" for="vname">What it shows</label><input class="search" id="vname" placeholder="The bit where he folds the dough"><p class="err" id="verr" role="alert"></p><div class="pbtns"><button class="btn sm" data-a="vsave" data-k="${k}">Save video</button><button class="link" data-a="vadd" data-k="">Cancel</button></div></div>`:`<button class="link" data-a="vadd" data-k="${k}">Add a video you like</button>`}`}
@@ -26,7 +25,7 @@ function stepVids(r){if(r._sv&&r._svh===S.vhide.length)return r._sv;const used=n
  if(room()){let b=-1;r.steps.forEach((s,i)=>{if(!out[i]&&s[0]!=='none'&&(b<0||s[1]>r.steps[b][1]))b=i});if(b<0)b=out.indexOf(null);if(b>=0)out[b]=pick?{label:'This dish being made',v:pick}:{label:'This dish being made',q:`${d} recipe step by step`}}
  if(room()){const b=out.lastIndexOf(null);if(b>=0)out[b]={label:'The finished dish',q:`${d} finished dish`}}
  return r._sv=out}
-const stepVid=(r,i)=>{const x=stepVids(r)[i];if(!x)return'';return x.v?`<a class="sv" href="${ytUrl(x.v[0])}" target="_blank" rel="noopener" data-a="vplay" data-id="${x.v[0]}" data-v="0" data-k="${esc(x.v[1])}">${PLAYI}See it: ${esc(lc1(x.label))}</a>`:`<a class="sv" href="${ytFind(x.q)}" target="_blank" rel="noopener">${PLAYI}See it: ${esc(lc1(x.label))}</a>`};
+const stepVid=(r,i)=>{const x=stepVids(r)[i];if(!x)return'';return x.v?`<a class="sv" href="${ytUrl(x.v[0])}" target="_blank" rel="noopener" data-id="${x.v[0]}">${PLAYI}See it: ${esc(lc1(x.label))}</a>`:`<a class="sv" href="${ytFind(x.q)}" target="_blank" rel="noopener">${PLAYI}See it: ${esc(lc1(x.label))}</a>`};
 const techQ=t=>VQ[t.id]||`${t.name.replace(/\s*\(.*?\)/g,'')} cooking technique how to`;
 const watchTech=t=>{const v=vidsOf(VT[t.id]).slice(0,2);return `<div class="watch"><h3 class="h">Watch it</h3>${v.length?`<div class="vids">${picksHTML(v)}</div>`:''}<div class="vfinds">${vFind(techQ(t),v.length?'Find more':'Find a video of this')}</div><div class="vown">${mineHTML('t-'+t.id)}</div></div>`};
 const watchLesson=l=>{const v=(LV[l.id]||[]).flatMap(k=>vidsOf(k).slice(0,2)).slice(0,6);return `<div class="watch">${v.length?`<div class="vids">${picksHTML(v)}</div>`:''}<div class="vfinds">${vFind(`${l.k.split('|')[0]} culinary school technique`,'Find more on this')}${vFind(`Jacques Pépin ${l.k.split('|')[0]}`,'Jacques Pépin on it')}</div><div class="vown">${mineHTML('l-'+l.id)}</div></div>`};
@@ -39,17 +38,11 @@ function vWatch(){return `<section class="sec first"><h2>Watch and learn</h2><p 
  ${VSET.map(([h,ks])=>`<section class="sec"><h2>${h}</h2><div class="vids">${ks.flatMap(k=>vidsOf(k).slice(0,2)).map(v=>`<div class="vrow">${vLink(v[0],v[1])}<button class="link" data-a="vhide" data-id="${v[0]}" aria-label="Hide ${esc(v[1])}">Hide</button></div>`).join('')}</div></section>`).join('')}
  <section class="sec"><h2>Who to watch</h2><p class="lead">Good teachers, by what they’re best at. Each one opens a search for them.</p><div class="dl">${CHANNELS.map(c=>`<div><b><a href="${ytFind(c[0]+' cooking')}" target="_blank" rel="noopener">${esc(c[0])}</a></b><span>${esc(c[1])}</span></div>`).join('')}</div></section>
  ${S.vhide.length?`<button class="link" data-a="vunhide">Bring back ${S.vhide.length} hidden video${S.vhide.length>1?'s':''}</button>`:''}`}
-/* The floating player keeps going while you scroll or cook */
-function openPlayer(id,t,title){closePlayer();const d=document.createElement('div');d.id='player';d.setAttribute('role','region');d.setAttribute('aria-label','Video player');d.innerHTML=`<div class="ph"><b>${esc(title||'Video')}</b><button class="x" data-a="vclose" aria-label="Close video">✕</button></div><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0${t?`&start=${t}`:''}" title="${esc(title||'Video')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="pf"><a href="${ytUrl(id,t)}" target="_blank" rel="noopener">Not playing? Open in YouTube</a></div>`;document.body.appendChild(d)}
-function closePlayer(){const p=document.getElementById('player');if(p)p.remove()}
 /* Any YouTube link people paste: watch, youtu.be, shorts, live, embed, with t= or start= */
 function ytParse(s){s=String(s||'').trim();const m=s.match(/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i);if(!m)return null;const t=s.match(/[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?/i);return{id:m[1],t:t?(+t[1]||0)*3600+(+t[2]||0)*60+(+t[3]||0):0}}
 Object.assign(ENGINE_ACTIONS,{
- vclose:closePlayer,
  vadd:c=>{S.vadd=c.k;rerender();const e=document.getElementById('vurl');if(e)e.focus()},
  vsave:c=>{const p=ytParse(document.getElementById('vurl').value),n=document.getElementById('vname').value.trim().slice(0,90);if(!p){document.getElementById('verr').textContent='That isn’t a YouTube link. Copy it from the Share button in YouTube.';return}eSave('vids',{...S.vids,[c.k]:[...mineOf(c.k),{...p,n}].slice(-8)});S.vadd='';rerender();toast('Video saved here.')},
  vdel:c=>{const l=mineOf(c.k).filter((x,i)=>i!==+c.v),o={...S.vids};if(l.length)o[c.k]=l;else delete o[c.k];eSave('vids',o);rerender()},
  vhide:c=>{if(YT.test(c.id))eSave('vhide',[...new Set([...S.vhide,c.id])]);rerender();toast('Hidden.')},
  vunhide:()=>{eSave('vhide',[]);rerender()}});
-/* Capture, so a playable link never leaves the page */
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-a="vplay"]');if(!a||e.metaKey||e.ctrlKey)return;e.stopPropagation();if(!canPlay())return;e.preventDefault();openPlayer(a.dataset.id,+a.dataset.v||0,a.dataset.k)},true);

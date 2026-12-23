@@ -1,5 +1,7 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**Fixed in 2.6.1:** on the website, videos now open in YouTube. The small pop-up player often failed to load. The Android app already worked this way.
+
 **New in 2.6: timers you can trust, hands-free cooking, and a kitchen that remembers.**
 
 - **Timers ring with the app closed**, or while you're watching a video. They count down in your notifications, and you can stop them from there. The phone asks to allow notifications the first time.
@@ -30,7 +32,7 @@ Listening uses your phone's own speech service, which may send audio to its make
 - **YouTube beside every recipe, technique and lesson:** 342 recipes have hand-picked videos of the dish or its closest match, and all have searches. "See it" links sit on the steps that are hard to picture, in cook mode too. There's a new Watch tab in Learn.
 - **Your own videos:** paste a YouTube link on any recipe, technique or lesson, with a start time if you like. Hide any pick you don't rate.
 
-Videos were chosen by title and belong to the people who made them. On the website they play in a small window over the recipe. In the Android app they open in YouTube. They need a connection. Everything else still works offline.
+Videos were chosen by title and belong to the people who made them. They open in YouTube. They need a connection. Everything else still works offline.
 
 **Fixed in 2.3.1: odd questions in the Ask box.**
 
