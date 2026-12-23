@@ -40,22 +40,36 @@ echo "::notice::App opened on Android $(adb shell getprop ro.build.version.relea
 adb shell pm grant com.larderlab.app android.permission.POST_NOTIFICATIONS
 here=$(dirname "$0"); pid=$(adb shell pidof com.larderlab.app | tr -d '\r')
 adb forward tcp:9333 "localabstract:webview_devtools_remote_$pid"
-out=$(node "$here/android-timer.js" 9333 "(()=>{const A=window.AndroidBridge;A.secretSet('smoke','k-123');const s=A.secretGet('smoke');A.secretSet('smoke','');addTimer(30,'Smoke test');return 'secret '+(s==='k-123'?'ok':'bad')+', rings '+A.timerRings()+', timers '+S.timers.length})()")
-echo "In the app: $out"
-case "$out" in
-  NOSOCKET*) echo "::warning::Couldn't reach the page to test timers: $out"; exit 0;;
-  "secret ok, rings true, timers 1") ;;
-  *) echo "::error::Timer or key check failed in the app: $out"; exit 1;;
-esac
-adb shell input keyevent KEYCODE_HOME; sleep 4; adb shell am kill com.larderlab.app; sleep 2
-echo "App process after closing: $(adb shell pidof com.larderlab.app | tr -d '\r' || true)"
+# The emulator now and then drops an alarm and its notification together (seen once, then fine on the same build), so a miss gets one more try.
+# Two misses in a row fail the build, and every miss is logged with what the phone knew before and after closing.
+alarms() { adb shell dumpsys alarm | grep -A3 com.larderlab.app | head -12 | tr '\r\n' '  ' | cut -c1-600; }
+notes() { adb shell dumpsys notification --noredact > notes.txt 2>&1; grep -A60 "pkg=com.larderlab.app" notes.txt; }
 rang=0
-for i in $(seq 1 20); do
-  sleep 3
-  adb shell dumpsys notification --noredact > notes.txt 2>/dev/null
-  if grep -A60 "pkg=com.larderlab.app" notes.txt | grep -q "Smoke test\|smoke test" && grep -A60 "pkg=com.larderlab.app" notes.txt | grep -q "Time.*s up"; then rang=1; break; fi
+for try in 1 2; do
+  if [ $try -eq 2 ]; then
+    adb shell am start -W -n com.larderlab.app/.MainActivity >/dev/null; sleep 8
+    pid=$(adb shell pidof com.larderlab.app | tr -d '\r'); adb forward tcp:9333 "localabstract:webview_devtools_remote_$pid"
+  fi
+  out=$(node "$here/android-timer.js" 9333 "(()=>{const A=window.AndroidBridge;A.secretSet('smoke','k-123');const s=A.secretGet('smoke');A.secretSet('smoke','');S.timers.slice().forEach(t=>dropTimer(t.id));addTimer(30,'Smoke test');return 'secret '+(s==='k-123'?'ok':'bad')+', rings '+A.timerRings()+', timers '+S.timers.length})()")
+  echo "In the app: $out"
+  case "$out" in
+    NOSOCKET*) echo "::warning::Couldn't reach the page to test timers: $out"; exit 0;;
+    "secret ok, rings true, timers 1") ;;
+    *) echo "::error::Timer or key check failed in the app: $out"; exit 1;;
+  esac
+  before="Alarms: $(alarms). Countdown shown: $(notes | grep -c 'Smoke test')"
+  echo "Before closing. $before"
+  adb shell input keyevent KEYCODE_HOME; sleep 4; adb shell am kill com.larderlab.app; sleep 2
+  echo "App process after closing: $(adb shell pidof com.larderlab.app | tr -d '\r' || true)"
+  for i in $(seq 1 20); do
+    sleep 3
+    notes > mine.txt
+    if grep -q "Smoke test" mine.txt && grep -q "Time.*s up" mine.txt; then rang=1; break; fi
+  done
+  adb logcat -d > log2.txt
+  if grep -q "Process: com.larderlab.app" log2.txt; then echo "::error::App crashed on a timer: $(grep -A6 'Process: com.larderlab.app' log2.txt | tr '\n' ' ' | cut -c1-700)"; exit 1; fi
+  [ $rang -eq 1 ] && break
+  echo "::warning::Try $try: no ring with the app closed. Before closing: $before. After: alarms: $(alarms). Notes file: $(wc -c < notes.txt) bytes. Log: $(grep -iE 'larderlab' log2.txt | grep -iE 'ActivityManager|AlarmManager|NotificationService|Force stopping|Killing|Timers' | tail -8 | cut -c1-220 | tr '\n' ' ')"
 done
-adb logcat -d > log2.txt
-if grep -q "Process: com.larderlab.app" log2.txt; then echo "::error::App crashed on a timer: $(grep -A6 'Process: com.larderlab.app' log2.txt | tr '\n' ' ' | cut -c1-700)"; exit 1; fi
-if [ $rang -ne 1 ]; then echo "::error::The timer didn't ring with the app closed. Alarms: $(adb shell dumpsys alarm | grep -A3 com.larderlab.app | head -12 | tr '\n' ' ' | cut -c1-600). Notifications: $(grep -A12 'pkg=com.larderlab.app' notes.txt | tr '\n' ' ' | cut -c1-600)"; exit 1; fi
+if [ $rang -ne 1 ]; then echo "::error::The timer didn't ring with the app closed, twice"; exit 1; fi
 echo "::notice::A 30-second timer rang with the app closed"

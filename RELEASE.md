@@ -1,5 +1,12 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 2.9: the equipment guide, filled out.**
+
+- **127 pieces of kit, up from 53,** and all of it on the page. Pots, blenders, processors and the rest used to be hidden behind buttons.
+- **Side-by-side tables for every main shelf:** which pot does what, what pots are made of, and what size to buy. Stick blender, jug blender, food processor or mini chopper, for 14 jobs. Whisk, hand mixer or stand mixer. Air fryer, slow cooker, pressure cooker, microwave or oven. Tray and tin materials, knives, utensils, and what your hob changes.
+- **"If you're only buying one":** what to get for the way you cook.
+- **Ask about it:** "blender or food processor?", "which pots do I need?" and "can I put hot soup in a blender?" now get proper answers.
+
 **New in 2.8: an equipment guide, and vegetables as the main event.**
 
 - **Equipment, in Learn:** 53 things from frying pans to air fryers, each with what it's best for, the good, the not so good, what to look for, how to look after it and what to use instead. There's a list of what to buy in order, a side-by-side of the four main frying pans, and a list of things not to bother with.

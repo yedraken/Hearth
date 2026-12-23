@@ -149,6 +149,6 @@ Object.entries(VSET3).forEach(([id,s])=>{VID['d-'+id]=vRow(s);const old=(VR[id]|
 
 /* These are the nearest I could find, not the same dish */
 ['sweetcorn-chilli-gnocchi','tomato-harissa-soup','chestnut-hummus-mushrooms','squash-silken-pasta'].forEach(id=>{const i=VSAME.indexOf(id);if(i>=0)VSAME.splice(i,1);VNEAR.add(id)});
-Object.assign(VID,{panscompared:vRow('qYrfW0kJacQ Cookware materials compared, with test results, Prudent Reviews ;; 7KJxk04MZv8 Non-stick, cast iron, carbon steel and stainless compared'),seasonpan:vRow('w1s1wyd48j0 How to season a pan ;; pJ0H6bbfwMI How to season carbon steel, Made In'),kitwant:vRow('ZW1BVAAp04Y 11 kitchen tools worth having, America’s Test Kitchen ;; WjWaaiMiGxI 10 kitchen essentials, with Mike from Pro Home Cooks')});
-VSET.push(['Equipment',['panscompared','seasonpan','kitwant']]);
+Object.assign(VID,{potscompared:vRow('l4hphgZ1Rj4 Which cooking pots should you buy? Materials compared ;; S3iVcXBq3N8 Every pan and pot shape, and which you need'),blendcompared:vRow('oIsuJJ4NQwE Blender, stick blender or food processor: which first? ;; CQXZsYKNSxU Blender or food processor, and why'),panscompared:vRow('qYrfW0kJacQ Cookware materials compared, with test results, Prudent Reviews ;; 7KJxk04MZv8 Non-stick, cast iron, carbon steel and stainless compared'),seasonpan:vRow('w1s1wyd48j0 How to season a pan ;; pJ0H6bbfwMI How to season carbon steel, Made In'),kitwant:vRow('ZW1BVAAp04Y 11 kitchen tools worth having, America’s Test Kitchen ;; WjWaaiMiGxI 10 kitchen essentials, with Mike from Pro Home Cooks')});
+VSET.push(['Equipment',['panscompared','potscompared','blendcompared','seasonpan','kitwant']]);
 LV.vegmain=['d-turkish-tofu-pasta','d-oyster-mushroom-gyros','d-cauli-steak-chimichurri'];
