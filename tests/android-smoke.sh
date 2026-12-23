@@ -40,6 +40,16 @@ echo "::notice::App opened on Android $(adb shell getprop ro.build.version.relea
 adb shell pm grant com.larderlab.app android.permission.POST_NOTIFICATIONS
 here=$(dirname "$0"); pid=$(adb shell pidof com.larderlab.app | tr -d '\r')
 adb forward tcp:9333 "localabstract:webview_devtools_remote_$pid"
+# Back closes a sheet, then cook mode, and only then leaves the page
+adb forward tcp:9333 "localabstract:webview_devtools_remote_$(adb shell pidof com.larderlab.app | tr -d '\r')"
+ask() { node "$here/android-timer.js" 9333 "$1"; }
+a=$(ask "(()=>{go('r-lasagne');cookOpen('lasagne',1);cookTo(2);S.sheet='temps';renderOverlays();return 'ready'})()")
+adb shell input keyevent KEYCODE_BACK; sleep 2; b=$(ask "S.sheet+','+(S.cook&&S.cook.i)")
+adb shell input keyevent KEYCODE_BACK; sleep 2; c=$(ask "!!S.cook+','+S.route+','+(cookLeftOff('lasagne')||{}).i")
+ask "(()=>{S.cooking=null;store.set('cooking',null);go('today');return 1})()" >/dev/null
+echo "Back button: $a / $b / $c"
+case "$a$b$c" in *NOSOCKET*) echo "::warning::Couldn't reach the page to test Back";; "readynull,2false,r-lasagne,2") echo "::notice::Back closes sheets and cook mode, and keeps your place";; *) echo "::error::Back button: $a / $b / $c"; exit 1;; esac
+
 # The emulator now and then drops an alarm and its notification together (seen once, then fine on the same build), so a miss gets one more try.
 # Two misses in a row fail the build, and every miss is logged with what the phone knew before and after closing.
 alarms() { adb shell dumpsys alarm | grep -A3 com.larderlab.app | head -12 | tr '\r\n' '  ' | cut -c1-600; }

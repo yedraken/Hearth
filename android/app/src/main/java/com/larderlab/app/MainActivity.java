@@ -331,7 +331,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // Close a sheet or cook mode first. Then go back a page, and only then leave the app.
+        web.evaluateJavascript("!!(window.__back&&window.__back())", used -> {
+            if ("true".equals(used)) return;
+            if (web.canGoBack()) web.goBack();
+            else MainActivity.super.onBackPressed();
+        });
     }
 }

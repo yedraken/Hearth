@@ -1,5 +1,15 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**Fixed in 3.0.1**
+
+- **Cook mode keeps your place.** Close the app, open a video or press ✕, and it offers to carry on from the same step.
+- **Back closes what's on top first:** a sheet, then cook mode. It used to change the page underneath.
+- **The shop list adds each food up once,** even if one recipe uses tablespoons and another uses millilitres. It also rounds up to whole vegetables, tins and packs.
+- **Three-dinner plans:** a cooked dish comes off the shop list, switching plans clears the old one, and plans sync with the right amounts between devices.
+- **Clearing the "Serve at" time** no longer breaks every start time.
+- **Tapping an option no longer jumps you to the top** of a sheet or cook step, or shuts what you'd opened.
+- "I cooked this" no longer shows an old timing. Short steps don't repeat themselves. Oven changes work in Fahrenheit. The AI page now says correctly when a photo is sent. Faint text is darker.
+
 **New in 3.0: Hearth learns how you cook.**
 
 - **Your real speed.** Cook mode now starts with a Get ready screen and times each step. After a cook it tells you how long it took, and every recipe time shifts to fit you. Oven and simmering times stay put. If you only flick through, or get interrupted, it doesn't count.

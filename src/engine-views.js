@@ -29,6 +29,6 @@ const ENGINE_ACTIONS={ptab:c=>{S.ptab=c.v;go('plan')},plopt:c=>{eSave('planOpt',
  pswap:c=>{const p=S.plan,i=+c.v,ks=p.days.map((d,k)=>({...d,lock:k!==i})),o={...p.opt,seed:(p.opt.seed||1)+i+7};p.opt.seed=o.seed;const n=planSolve(o,ks);if(n){p.days[i]={id:n[i].id,lock:false};eSave('plan',p);render(1)}},
  pshop:()=>{const p=S.plan;p.days.forEach(d=>{if(!S.shop.includes(d.id))S.shop.push(d.id);S.serves[d.id]=p.opt.people});S.mode=p.opt.mode;store.set('mode',S.mode);store.set('shop',S.shop);render(1);toast('Added to your shop list')},
  gotoskills:()=>{S.learn='skills';go('craft')},dinner:c=>{const a=S.dinner.includes(c.id)?S.dinner.filter(x=>x!==c.id):[...S.dinner,c.id].slice(-6);eSave('dinner',a);S.dq='';render(1);if(a.includes(c.id))toast('Added to Plan, Dinner timing')},
- cooked:c=>{markCooked(c.id);S.rateR=c.id;S.sheet='rate';render(1)},rate:c=>{const v=+c.v,cur={...S.ratings};if(cur[c.id]===v)delete cur[c.id];else cur[c.id]=v;eSave('ratings',cur);render(1)},
+ cooked:c=>{S.runAt=0;S.byHeart=false;markCooked(c.id);S.rateR=c.id;S.sheet='rate';render(1)},rate:c=>{const v=+c.v,cur={...S.ratings};if(cur[c.id]===v)delete cur[c.id];else cur[c.id]=v;eSave('ratings',cur);render(1)},
  nutri:c=>{S.nutriR=c.id;S.sheet='nutri';renderOverlays()},basic:c=>{eSave('noBasics',S.noBasics.includes(c.v)?S.noBasics.filter(x=>x!==c.v):[...S.noBasics,c.v]);render(1)}};
 function markCooked(id){const c={...S.cooked,[id]:[...(S.cooked[id]||[]),Date.now()]};eSave('cooked',c);stockCook(id);chainCook(id)}
