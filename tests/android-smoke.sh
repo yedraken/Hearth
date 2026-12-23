@@ -35,3 +35,27 @@ if [ $ok -ne 1 ]; then
   exit 1
 fi
 echo "::notice::App opened on Android $(adb shell getprop ro.build.version.release | tr -d '\r') three times in$secs and showed: $(grep -o 'text="[^"]\{4,\}"' ui.xml | head -8 | tr '\n' ' ' | tr -d '"')"
+
+# A timer has to ring with the app closed, and the saved AI key has to survive a trip through the phone's keystore
+adb shell pm grant com.larderlab.app android.permission.POST_NOTIFICATIONS
+here=$(dirname "$0"); pid=$(adb shell pidof com.larderlab.app | tr -d '\r')
+adb forward tcp:9333 "localabstract:webview_devtools_remote_$pid"
+out=$(node "$here/android-timer.js" 9333 "(()=>{const A=window.AndroidBridge;A.secretSet('smoke','k-123');const s=A.secretGet('smoke');A.secretSet('smoke','');addTimer(30,'Smoke test');return 'secret '+(s==='k-123'?'ok':'bad')+', rings '+A.timerRings()+', timers '+S.timers.length})()")
+echo "In the app: $out"
+case "$out" in
+  NOSOCKET*) echo "::warning::Couldn't reach the page to test timers: $out"; exit 0;;
+  "secret ok, rings true, timers 1") ;;
+  *) echo "::error::Timer or key check failed in the app: $out"; exit 1;;
+esac
+adb shell input keyevent KEYCODE_HOME; sleep 4; adb shell am kill com.larderlab.app; sleep 2
+echo "App process after closing: $(adb shell pidof com.larderlab.app | tr -d '\r' || true)"
+rang=0
+for i in $(seq 1 20); do
+  sleep 3
+  adb shell dumpsys notification --noredact > notes.txt 2>/dev/null
+  if grep -A60 "pkg=com.larderlab.app" notes.txt | grep -q "Smoke test\|smoke test" && grep -A60 "pkg=com.larderlab.app" notes.txt | grep -q "Time.*s up"; then rang=1; break; fi
+done
+adb logcat -d > log2.txt
+if grep -q "Process: com.larderlab.app" log2.txt; then echo "::error::App crashed on a timer: $(grep -A6 'Process: com.larderlab.app' log2.txt | tr '\n' ' ' | cut -c1-700)"; exit 1; fi
+if [ $rang -ne 1 ]; then echo "::error::The timer didn't ring with the app closed. Alarms: $(adb shell dumpsys alarm | grep -A3 com.larderlab.app | head -12 | tr '\n' ' ' | cut -c1-600). Notifications: $(grep -A12 'pkg=com.larderlab.app' notes.txt | tr '\n' ' ' | cut -c1-600)"; exit 1; fi
+echo "::notice::A 30-second timer rang with the app closed"

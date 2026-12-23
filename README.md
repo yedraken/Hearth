@@ -4,7 +4,7 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 
 ## Get it
 
-- **Android app:** download `hearth.apk` from the [latest release](https://github.com/yedraken/Hearth/releases/latest), open it on your phone and allow "Install unknown apps". It needs Android 10 or newer, and works offline. Internet is only used if you add AI.
+- **Android app:** download `hearth.apk` from the [latest release](https://github.com/yedraken/Hearth/releases/latest), open it on your phone and allow "Install unknown apps". It needs Android 10 or newer, and works offline. It uses the internet for videos, for AI if you add it, and sometimes for listening in hands-free mode.
 - **Website:** [yedraken.github.io/Hearth](https://yedraken.github.io/Hearth/), once GitHub Pages is on (see below). You can also download [`docs/index.html`](docs/index.html) and open it in any browser. The whole app is that one file.
 
 ## What it does
@@ -13,17 +13,27 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 - **Today:** say what your day is like, what's in the fridge and what you want to spend. You get three ideas: an easy one, a new one and one that teaches you a skill.
 - **Wing it:** missing an ingredient? It works out what that ingredient was doing, and tells you if your stand-in can do the job, how much to use and what could go wrong. There's also a no-recipe mode, and practice questions.
 - **People over:** menus planned around vegetarians, vegans, allergies, time and budget, with one timeline for everything.
-- **Recipes:** 364 dishes, each with the reasons behind the method. All of them tell you what to look for, and how to fix what goes wrong. YouTube videos and searches sit beside the recipe and the tricky steps. Share any recipe or menu as a cookbook page that opens in any browser.
+- **Recipes:** 431 dishes, each with the reasons behind the method. All of them tell you what to look for, and how to fix what goes wrong. YouTube videos and searches sit beside the recipe and the tricky steps. Share any recipe or menu as a cookbook page that opens in any browser.
+- **Cook mode:** one step at a time, with timers that ring even when the Android app is closed. Go hands-free, and it reads aloud and listens for "next", "repeat" or "set a timer".
+- **My kitchen:** list what's in, and it suggests dinners from the food going off first. After each cook it asks one question, and adjusts that recipe for next time. Your notes, photos, own recipes and backup live here too.
 - **Learn:** a 40-lesson professional course, from stocks and jus to butchery, pastry, plating and running a service. Each lesson has the reasoning, worked methods with amounts and timings, tables, videos, faults and fixes, and a drill. Formulas scale to any amount. Tap **Ask** on any lesson, technique, recipe or step to ask a question about it, and save the answer to your notes. There are also basics, knife skills, drawings and a technique library.
 
 ## Adding AI
 
 Tap **Add AI** on the Today page, pick a provider, paste your key and tap **Connect**. The app loads that provider's current models for you to choose from. You can use DeepSeek, Mistral, Kimi, OpenAI, Gemini, Claude, Qwen, Groq, OpenRouter, or any service that copies OpenAI's format.
 
-- Your key is saved only on your device, unencrypted. It's sent to the provider you picked and nowhere else, and it's left out of exports. Never put a key in this repository.
+- On Android, your key is encrypted on the phone and kept out of Google's automatic backup. In a browser, it's saved unencrypted in that browser. It's sent to the provider you picked and nowhere else, and it's left out of exports and backups. Never put a key in this repository.
 - The provider receives your question, your last few questions and answers, the text of the page you're asking about, and what the app knows about your kitchen, day, budget, diet and allergies. Your notes and photos aren't sent. You pay them for use.
 - The app checks each answer: it drops recipes that don't exist or clash with your allergies, and hides made-up dishes that mention those foods. It can still miss things.
 - Some providers block requests from web pages. If one fails on the website, use the Android app.
+
+## Your data
+
+Everything you add stays on your device, unless you back it up or use AI. In the Claude version it's saved with the page. **My kitchen > Backup** makes one file that works in the app, on the website and in the Claude version. It never contains your AI key. The file isn't encrypted, so treat it like any private document.
+
+On Android, your phone's own Google backup may also keep a copy of your notes and settings, but not your key.
+
+The Android app asks for two things when you first need them: notifications, for timers, and the microphone, for hands-free. Dish photos use your phone's own camera app. Hearth only listens while hands-free is on and the app is open. Your phone's speech service turns speech into text, and may send it to its maker, such as Google.
 
 ## Please note
 

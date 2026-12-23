@@ -1,11 +1,14 @@
 package com.larderlab.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Base64;
@@ -31,8 +34,21 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
     private static final String HOST = "larderlab.local";
     private static final int PICK = 41;
+    private static final int CAMERA = 42;
+    private static final int ASK_MIC = 51;
+    private static final int ASK_NOTIFY = 52;
     private WebView web;
+    private Voice voice;
     private ValueCallback<Uri[]> pending;
+    private Uri shot;
+
+    private void toPage(String type, String text) {
+        if (web != null) web.evaluateJavascript("window.__voice&&window.__voice(" + JSONObject.quote(type) + "," + JSONObject.quote(text) + ")", null);
+    }
+
+    private boolean has(String permission) {
+        return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
 
     public class Bridge {
         @JavascriptInterface
@@ -55,7 +71,7 @@ public class MainActivity extends Activity {
         }
 
         private Uri write(String name, String data) {
-            String mime = name.endsWith(".md") ? "text/markdown" : "text/html";
+            String mime = name.endsWith(".md") ? "text/markdown" : name.endsWith(".json") ? "application/json" : "text/html";
             ContentValues v = new ContentValues();
             v.put(MediaStore.Downloads.DISPLAY_NAME, name);
             v.put(MediaStore.Downloads.MIME_TYPE, mime);
@@ -117,6 +133,59 @@ public class MainActivity extends Activity {
             return o.toByteArray();
         }
 
+        /** Timers. end is in milliseconds since 1970. */
+        @JavascriptInterface
+        public void timerSet(String id, String label, double end) {
+            Timers.set(MainActivity.this, id, label, (long) end);
+            if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) {
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, ASK_NOTIFY));
+            }
+        }
+
+        @JavascriptInterface
+        public void timerCancel(String id) {
+            Timers.cancel(MainActivity.this, id);
+        }
+
+        /** False when notifications are off, so the page knows to make the noise itself. */
+        @JavascriptInterface
+        public boolean timerRings() {
+            return Timers.canNotify(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public String timersStopped() {
+            return Timers.takeStopped(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public boolean secretSet(String name, String value) {
+            return Secrets.set(MainActivity.this, name, value);
+        }
+
+        @JavascriptInterface
+        public String secretGet(String name) {
+            return Secrets.get(MainActivity.this, name);
+        }
+
+        @JavascriptInterface
+        public void speak(String text) {
+            runOnUiThread(() -> voice.speak(text));
+        }
+
+        @JavascriptInterface
+        public void quiet() {
+            runOnUiThread(() -> voice.quiet());
+        }
+
+        @JavascriptInterface
+        public void listen(boolean on) {
+            runOnUiThread(() -> {
+                if (on && !has(Manifest.permission.RECORD_AUDIO)) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, ASK_MIC);
+                else voice.listen(on);
+            });
+        }
+
         @JavascriptInterface
         public void keepScreen(final boolean on) {
             runOnUiThread(() -> {
@@ -130,6 +199,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
+        voice = new Voice(this, this::toPage);
         web.setFitsSystemWindows(true);
         setContentView(web);
         WebSettings s = web.getSettings();
@@ -168,6 +238,7 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (pending != null) pending.onReceiveValue(null);
                 pending = callback;
+                if (params.isCaptureEnabled() && camera()) return true;
                 try {
                     startActivityForResult(params.createIntent(), PICK);
                 } catch (Exception e) {
@@ -181,9 +252,71 @@ public class MainActivity extends Activity {
         else web.loadUrl("https://" + HOST + "/index.html");
     }
 
+    /** Opens the camera app. The photo is kept in the gallery too, under Pictures/Hearth. */
+    private boolean camera() {
+        try {
+            ContentValues v = new ContentValues();
+            v.put(MediaStore.Images.Media.DISPLAY_NAME, "Hearth " + System.currentTimeMillis() + ".jpg");
+            v.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+            v.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Hearth");
+            shot = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+            if (shot == null) return false;
+            Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, shot);
+            i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivityForResult(i, CAMERA);
+            return true;
+        } catch (Exception e) {
+            drop();
+            return false;
+        }
+    }
+
+    private void drop() {
+        if (shot != null) try {
+            getContentResolver().delete(shot, null, null);
+        } catch (Exception ignored) {
+        }
+        shot = null;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] names, int[] results) {
+        super.onRequestPermissionsResult(request, names, results);
+        boolean yes = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
+        if (request == ASK_NOTIFY && yes) toPage("notify", "");
+        if (request != ASK_MIC) return;
+        if (yes) voice.listen(true);
+        else toPage("denied", "");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        voice.show(false);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        voice.show(true);
+    }
+
+    @Override
+    protected void onDestroy() {
+        voice.close();
+        super.onDestroy();
+    }
+
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == CAMERA) {
+            boolean ok = result == RESULT_OK && shot != null;
+            if (pending != null) pending.onReceiveValue(ok ? new Uri[]{shot} : null);
+            pending = null;
+            if (!ok) drop();
+            shot = null;
+        }
         if (request == PICK && pending != null) {
             pending.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
             pending = null;

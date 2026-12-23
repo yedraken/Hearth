@@ -1,5 +1,20 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 2.6: timers you can trust, hands-free cooking, and a kitchen that remembers.**
+
+- **Timers ring with the app closed**, or while you're watching a video. They count down in your notifications, and you can stop them from there. The phone asks to allow notifications the first time.
+- **Hands-free cook mode:** it reads each step aloud. Say "next", "repeat", "set a timer for ten minutes", "how much butter?", "what should it look like?" or "it's gone wrong".
+- **What's in:** list your food in My kitchen, with dates. Today suggests dinners from whatever's going off first. Cooking a dish takes its ingredients off the list.
+- **It learns:** after you cook, say if it was too salty, too spicy, too much or too slow. That recipe changes for next time, tells you what it changed, and lets you undo it. If it spots a pattern, it offers to change everything.
+- **Backup:** one file with your notes, recipes, photos and settings. It opens in the app, the website and the Claude version.
+- **67 new recipes, 431 in all:** 16 breakfasts, 18 desserts and bakes, quick dinners, and more from the Philippines, Cuba, Argentina, Brazil, Peru, Venezuela, Colombia, Ethiopia, Georgia, South Africa, Portugal, Austria, Sweden, Turkey, Australia and New Zealand.
+- **A picture for every recipe:** drawn from its ingredients, until you add your own photo.
+- **Videos:** every recipe now has a hand-picked one. About 80 still show the closest match instead of the exact dish, and say so.
+
+**Fixed: your AI key.** Earlier Android versions said the key stayed on your phone, but Android's own backup could have copied it to your Google account. It's now encrypted on the phone, and left out of that backup. If you saved a key in an older version, consider replacing it with a new one from your provider.
+
+Listening uses your phone's own speech service, which may send audio to its maker, such as Google.
+
 **New in 2.5: ask about anything you're looking at, and keep the answer.**
 
 - **Ask from any page:** techniques, lessons and their sections, recipes, single steps, cook mode and ingredients. It knows which page you're on, so "what should this look like?" works. Ask follow-ups too.

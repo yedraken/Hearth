@@ -1,7 +1,7 @@
 /* ENGINE: the algorithms behind ranking, search, planning, recommendations, skills, timing, nutrition, balance and checks. */
 const DAY_MS=864e5;
 /* Saved engine state */
-const ENGINE_KEYS=['ratings','cooked','plan','planOpt','dinner','noBasics','wing','avoid','life','party','chef','chefNotes','vids','vhide'];
+const ENGINE_KEYS=['ratings','cooked','plan','planOpt','dinner','noBasics','wing','avoid','life','party','chef','chefNotes','vids','vhide','fb','taste','stock'];
 function eSave(k,v){S[k]=v;store.set(k,v);if(LOG&&LOG.db){clearTimeout(eSave.t);eSave.t=setTimeout(()=>{try{LOG.db.doc('prefs/engine').set(Object.fromEntries(ENGINE_KEYS.map(x=>[x,S[x]])))}catch(e){}},600)}}
 function initEngine(){if(!LOG.db)return;try{LOG.db.doc('prefs/engine').onSnapshot(d=>{const x=d&&d.data&&d.data();if(x){ENGINE_KEYS.forEach(k=>{if(x[k]!==undefined&&x[k]!==null){S[k]=x[k];store.set(k,x[k])}});rerender()}},()=>{})}catch(e){}}
 
@@ -9,7 +9,7 @@ function initEngine(){if(!LOG.db)return;try{LOG.db.doc('prefs/engine').onSnapsho
 const rowCache={};
 function rowsOf(r){if(rowCache[r.id])return rowCache[r.id];const rows=ingredients(r,'std').map(x=>{const fd=food(x.id);return{id:x.id,g:grams(fd,x.q,x.u),name:fd.name}}),solid=rows.filter(x=>x.id!=='water'&&!/^stock/.test(x.id)),tot=solid.reduce((a,x)=>a+x.g,0)||1;
  return rowCache[r.id]=rows.map(x=>{const share=x.g/tot,basic=BASICS.includes(x.id),garnish=hasProp(x.id,'softHerb')||hasProp(x.id,'citrus')||['chilli','seeds','springOnion','rosemary'].includes(x.id);return{...x,share,w:basic?.15:garnish&&share<.08?.4:share>=.12||hasProp(x.id,'meat')||hasProp(x.id,'fish')||hasProp(x.id,'veggieProtein')?3:1.2}})}
-function haveSet(){const h=new Set(BASICS.filter(x=>!S.noBasics.includes(x)));S.picks.forEach(l=>{const p=PICKS.find(y=>y[0]===l);if(p)p[2].forEach(x=>h.add(x))});return h}
+function haveSet(){const h=new Set(BASICS.filter(x=>!S.noBasics.includes(x)));S.picks.forEach(l=>{const p=PICKS.find(y=>y[0]===l);if(p)p[2].forEach(x=>h.add(x))});stockGood().forEach(x=>h.add(x));return h}
 function bestSwap(id,have,r){const sv=!r||!['Sweet','Baking'].includes(r.course);return (SWAPS[id]||[]).filter(s=>have.has(s.id)&&(sv||!s.sav)&&swapDietOk(s.id,r)).sort((a,b)=>b.q-a.q)[0]||null}
 function swapDietOk(id,r){if(!r)return true;const d=diet(r),n=food(id).diet;return d==='m'||(d==='g'?n!=='m':n==='v')}
 function cookRank(r,have){let got=0,all=0,pick=0;const miss=[],swaps=[];for(const x of rowsOf(r)){all+=x.w;if(have.has(x.id)){got+=x.w;continue}const s=bestSwap(x.id,have,r);if(s){got+=x.w*s.q;swaps.push({need:x.name,use:food(s.id).name,note:s.note})}else if(x.w>=1)miss.push(x.name);else got+=x.w*.6}
