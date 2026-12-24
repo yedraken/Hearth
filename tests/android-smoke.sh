@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Installs the APK on an emulator, opens it, and checks that the page really renders.
 set -u
+# Android's own record of why the app last closed, and how much memory the phone had
+why() { adb shell dumpsys activity exit-info com.larderlab.app 2>/dev/null | grep -E "reason=|description=|pss=|timestamp=" | head -12 | tr '\r\n' '  ' | tr -s ' ' | cut -c1-1200; echo " | memory: $(adb shell cat /proc/meminfo | head -3 | tr '\r\n' '  ' | tr -s ' ') | app: $(adb shell dumpsys meminfo com.larderlab.app | grep -m1 'TOTAL PSS' | tr -s ' ' | tr -d '\r') | killer: $(adb logcat -d | grep -E "lowmemorykiller|lmkd|Fatal signal|tombstoned|Killing .*larderlab|larderlab.*has died" | tail -6 | cut -c1-200 | tr '\r\n' '  ')"; }
 adb install -r "$1" || { echo "::error::APK did not install"; exit 1; }
 adb logcat -c
 # The emulator's own home screen sometimes freezes, and its pop-up covers the app. Our own app freezing still fails, below.
@@ -28,6 +30,7 @@ if grep -qE "Process: com.larderlab.app|Fatal signal.*larderlab|[Rr]ender(er)? p
 if grep -E "chromium.*(Uncaught|SyntaxError|TypeError|ReferenceError)" log.txt; then echo "::error::Page error: $(grep -E 'chromium.*(Uncaught|Error)' log.txt | head -2 | cut -c1-500)"; exit 1; fi
 if [ $ok -ne 1 ]; then
   touch ui.xml; adb exec-out screencap -p > screen.png
+  echo "::error::Why it closed: $(why)"
   echo "::error::Page text never appeared on start $run. Last screen read: $dump"
   echo "::error::Screen text: $(grep -o 'class="[^"]*"\|text="[^"]\{1,\}"' ui.xml | head -30 | tr '\n' ' ' | tr -d '"')"
   echo "::error::Screenshot bytes: $(wc -c < screen.png). WebView: $(adb shell dumpsys webviewupdate | grep -m1 'Current WebView' | tr -d '\r')"
@@ -63,6 +66,7 @@ d3=$(ask "S.live.on+','+S.timers.filter(t=>/^N_/.test(t.id)).length")
 d4=$(ask "(()=>{liveEnd();S.dinner=[];eSave('dinner',[]);go('today');return S.timers.length})()")
 say="Dinner on the phone: started $d1, alarms while away $d2, back $d3, stopped $d4. Process $p1 / $p2 / $p3. Page while away: $away"
 echo "$say"
+echo "Exits so far: $(why)"
 if adb logcat -d | grep -q "Process: com.larderlab.app"; then echo "::error::The app crashed during a dinner. $say. $(died)"; exit 1; fi
 case "$d1$d3$d4" in "true,0true,00") if [ "$d2" -gt 0 ]; then echo "::notice::Leaving a dinner sets the phone's alarm for the next job, and coming back clears it"; else echo "::error::No alarm for the next job after leaving the app. $say. $(died)"; exit 1; fi;; *) echo "::error::$say. $(died)"; exit 1;; esac
 
