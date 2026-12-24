@@ -51,14 +51,20 @@ echo "Back button: $a / $b / $c"
 case "$a$b$c" in *NOSOCKET*) echo "::warning::Couldn't reach the page to test Back";; "readynull,2false,r-lasagne,2") echo "::notice::Back closes sheets and cook mode, and keeps your place";; *) echo "::error::Back button: $a / $b / $c"; exit 1;; esac
 
 # A dinner being cooked: leaving the app sets a phone alarm for the next job, coming back clears it, and stopping clears the lot
-d1=$(ask "(()=>{S.dinner=['m-pasta','m-chicken'];ENGINE_ACTIONS.livestart({v:'now'});ENGINE_ACTIONS.livego({v:'0.w'});return S.live.on+','+S.timers.filter(t=>/^N_/.test(t.id)).length})()")
+hook() { pid=$(adb shell pidof com.larderlab.app | tr -d '\r'); adb forward tcp:9333 "localabstract:webview_devtools_remote_$pid" >/dev/null; }
+died() { adb logcat -d > dead.txt; grep -E "Process: com.larderlab.app|Fatal signal|FATAL EXCEPTION|am_kill|lowmemorykiller|Killing .*larderlab|has died|Process com.larderlab.app|chromium.*(Uncaught|Error)" dead.txt | tail -12 | cut -c1-260 | tr '\r\n' '  '; grep -A8 "Process: com.larderlab.app" dead.txt | cut -c1-200 | tr '\r\n' '  '; }
+hook; p1=$pid
+d1=$(ask "(()=>{S.dinner=['m-pasta','m-chicken'];ENGINE_ACTIONS.livestart({v:'now'});ENGINE_ACTIONS.livego({v:'0.w'});document.addEventListener('visibilitychange',()=>{window.__vis=(window.__vis||'')+document.visibilityState[0]});return S.live.on+','+S.timers.filter(t=>/^N_/.test(t.id)).length})()")
 adb shell input keyevent KEYCODE_HOME; sleep 5
 adb shell dumpsys notification --noredact > notes.txt 2>&1; d2=$(grep -A60 "pkg=com.larderlab.app" notes.txt | grep -c "Start: ")
-adb shell am start -W -n com.larderlab.app/.MainActivity >/dev/null; sleep 5
+p2=$(adb shell pidof com.larderlab.app | tr -d '\r'); away=$(ask "document.visibilityState+' '+window.__vis+' '+S.timers.map(t=>t.id)")
+adb shell am start -W -n com.larderlab.app/.MainActivity >/dev/null; sleep 6; hook; p3=$pid
 d3=$(ask "S.live.on+','+S.timers.filter(t=>/^N_/.test(t.id)).length")
 d4=$(ask "(()=>{liveEnd();S.dinner=[];eSave('dinner',[]);go('today');return S.timers.length})()")
-echo "Dinner: $d1 / $d2 / $d3 / $d4"
-case "$d1$d3$d4" in *NOSOCKET*) echo "::warning::Couldn't reach the page to test a dinner";; "true,0true,00") if [ "$d2" -gt 0 ]; then echo "::notice::Leaving a dinner sets the phone's alarm for the next job"; else echo "::warning::No alarm for the next job showed after leaving the app"; fi;; *) echo "::error::Dinner on the phone: $d1 / $d2 / $d3 / $d4"; exit 1;; esac
+say="Dinner on the phone: started $d1, alarms while away $d2, back $d3, stopped $d4. Process $p1 / $p2 / $p3. Page while away: $away"
+echo "$say"
+if adb logcat -d | grep -q "Process: com.larderlab.app"; then echo "::error::The app crashed during a dinner. $say. $(died)"; exit 1; fi
+case "$d1$d3$d4" in "true,0true,00") if [ "$d2" -gt 0 ]; then echo "::notice::Leaving a dinner sets the phone's alarm for the next job, and coming back clears it"; else echo "::error::No alarm for the next job after leaving the app. $say. $(died)"; exit 1; fi;; *) echo "::error::$say. $(died)"; exit 1;; esac
 
 # The emulator now and then drops an alarm and its notification together (seen once, then fine on the same build), so a miss gets one more try.
 # Two misses in a row fail the build, and every miss is logged with what the phone knew before and after closing.
