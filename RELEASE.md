@@ -1,5 +1,15 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 3.1: cook everything at once.**
+
+- **One screen runs the whole dinner.** Go to Plan > All at once, add your dishes, and pick a time to eat. It tells you what to do now, what's on the go and what's next, so pasta, sauce and chicken finish together.
+- **It moves when you're slow.** Fall behind, and every other dish shifts to match. There's "2 more minutes", "I need 5 more minutes" and Undo.
+- **You only get one proper job at a time.** Quick things, such as putting a tray in the oven, fit inside longer ones. It also turns the oven and the pasta water on early enough.
+- **Simple things too:** pasta, rice, mash, chips, peas, steak, sausages and more, with no recipe needed. Or add your own, with its own time.
+- **Big roasts:** it says what to do when two dishes want different oven heats, warns you when the oven or hob is too full, and tells you how to keep early dishes warm.
+- **Phone alarms.** Leave the app, and your phone still rings for whatever's cooking and the next job. Set it the night before, and it rings when it's time to start.
+- **From any recipe,** press "Cook it with sides".
+
 **Fixed in 3.0.1**
 
 - **Cook mode keeps your place.** Close the app, open a video or press ✕, and it offers to carry on from the same step.

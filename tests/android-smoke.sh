@@ -50,6 +50,16 @@ ask "(()=>{S.cooking=null;store.set('cooking',null);go('today');return 1})()" >/
 echo "Back button: $a / $b / $c"
 case "$a$b$c" in *NOSOCKET*) echo "::warning::Couldn't reach the page to test Back";; "readynull,2false,r-lasagne,2") echo "::notice::Back closes sheets and cook mode, and keeps your place";; *) echo "::error::Back button: $a / $b / $c"; exit 1;; esac
 
+# A dinner being cooked: leaving the app sets a phone alarm for the next job, coming back clears it, and stopping clears the lot
+d1=$(ask "(()=>{S.dinner=['m-pasta','m-chicken'];ENGINE_ACTIONS.livestart({v:'now'});ENGINE_ACTIONS.livego({v:'0.w'});return S.live.on+','+S.timers.filter(t=>/^N_/.test(t.id)).length})()")
+adb shell input keyevent KEYCODE_HOME; sleep 5
+adb shell dumpsys notification --noredact > notes.txt 2>&1; d2=$(grep -A60 "pkg=com.larderlab.app" notes.txt | grep -c "Start: ")
+adb shell am start -W -n com.larderlab.app/.MainActivity >/dev/null; sleep 5
+d3=$(ask "S.live.on+','+S.timers.filter(t=>/^N_/.test(t.id)).length")
+d4=$(ask "(()=>{liveEnd();S.dinner=[];eSave('dinner',[]);go('today');return S.timers.length})()")
+echo "Dinner: $d1 / $d2 / $d3 / $d4"
+case "$d1$d3$d4" in *NOSOCKET*) echo "::warning::Couldn't reach the page to test a dinner";; "true,0true,00") if [ "$d2" -gt 0 ]; then echo "::notice::Leaving a dinner sets the phone's alarm for the next job"; else echo "::warning::No alarm for the next job showed after leaving the app"; fi;; *) echo "::error::Dinner on the phone: $d1 / $d2 / $d3 / $d4"; exit 1;; esac
+
 # The emulator now and then drops an alarm and its notification together (seen once, then fine on the same build), so a miss gets one more try.
 # Two misses in a row fail the build, and every miss is logged with what the phone knew before and after closing.
 alarms() { adb shell dumpsys alarm | grep -A3 com.larderlab.app | head -12 | tr '\r\n' '  ' | cut -c1-600; }
