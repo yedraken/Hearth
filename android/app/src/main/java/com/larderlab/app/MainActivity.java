@@ -4,13 +4,16 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ContentResolver;
+import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.provider.OpenableColumns;
 import android.util.Base64;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -28,7 +31,9 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Iterator;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
@@ -41,6 +46,8 @@ public class MainActivity extends Activity {
     private Voice voice;
     private ValueCallback<Uri[]> pending;
     private Uri shot;
+    private String agent;
+    private String incoming = "";
 
     private void toPage(String type, String text) {
         if (web != null) web.evaluateJavascript("window.__voice&&window.__voice(" + JSONObject.quote(type) + "," + JSONObject.quote(text) + ")", null);
@@ -127,10 +134,76 @@ public class MainActivity extends Activity {
         }
 
         private byte[] readAll(InputStream in) throws IOException {
-            ByteArrayOutputStream o = new ByteArrayOutputStream();
-            byte[] b = new byte[16384];
-            for (int n = in.read(b); n > 0 && o.size() < 8000000; n = in.read(b)) o.write(b, 0, n);
-            return o.toByteArray();
+            return drain(in, 8000000);
+        }
+
+        /** Opens a web page for the importer. See Pages. */
+        @JavascriptInterface
+        public void page(final String id, final String link) {
+            new Thread(() -> {
+                Pages p = Pages.open(link, agent);
+                final String js = "window.__page(" + JSONObject.quote(id) + "," + p.status + "," + JSONObject.quote(p.address) + "," + JSONObject.quote(p.type) + ",'" + Base64.encodeToString(p.body, Base64.NO_WRAP) + "')";
+                runOnUiThread(() -> web.evaluateJavascript(js, null));
+            }).start();
+        }
+
+        /** Reads the printed words in a photo, on the phone. */
+        @JavascriptInterface
+        public void readPhoto(final String id, final String data) {
+            new Thread(() -> Reader.read(Base64.decode(data, Base64.DEFAULT), json -> photoDone(id, json))).start();
+        }
+
+        @JavascriptInterface
+        public void pdfPages(final String id, final String data) {
+            new Thread(() -> photoDone(id, Reader.pages(MainActivity.this, Base64.decode(data, Base64.DEFAULT)))).start();
+        }
+
+        private void photoDone(String id, String json) {
+            final String js = "window.__photo(" + JSONObject.quote(id) + "," + JSONObject.quote(json) + ")";
+            runOnUiThread(() -> web.evaluateJavascript(js, null));
+        }
+
+        /** What was shared to Hearth from another app, once. */
+        @JavascriptInterface
+        public String shared() {
+            synchronized (MainActivity.this) {
+                String s = incoming;
+                incoming = "";
+                return s;
+            }
+        }
+
+        /** Keeps one file in Downloads up to date. The new copy is finished before the old one goes. */
+        @JavascriptInterface
+        public boolean autosave(String name, String data) {
+            ContentResolver cr = getContentResolver();
+            ContentValues v = new ContentValues();
+            v.put(MediaStore.Downloads.DISPLAY_NAME, "new-" + name);
+            v.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+            v.put(MediaStore.Downloads.IS_PENDING, 1);
+            Uri fresh = null;
+            try {
+                fresh = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                if (fresh == null) return false;
+                try (OutputStream o = cr.openOutputStream(fresh)) {
+                    if (o == null) throw new IOException("no file");
+                    o.write(data.getBytes(StandardCharsets.UTF_8));
+                }
+                try (Cursor q = cr.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, new String[]{MediaStore.Downloads._ID}, MediaStore.Downloads.DISPLAY_NAME + "=?", new String[]{name}, null)) {
+                    while (q != null && q.moveToNext()) cr.delete(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, q.getLong(0)), null, null);
+                }
+                ContentValues done = new ContentValues();
+                done.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                done.put(MediaStore.Downloads.IS_PENDING, 0);
+                cr.update(fresh, done, null, null);
+                return true;
+            } catch (Exception e) {
+                if (fresh != null) try {
+                    cr.delete(fresh, null, null);
+                } catch (Exception ignored) {
+                }
+                return false;
+            }
         }
 
         /** Timers. end is in milliseconds since 1970. */
@@ -195,6 +268,66 @@ public class MainActivity extends Activity {
         }
     }
 
+    private static byte[] drain(InputStream in, int most) throws IOException {
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        byte[] b = new byte[16384];
+        for (int n = in.read(b); n > 0 && o.size() < most; n = in.read(b)) o.write(b, 0, n);
+        return o.toByteArray();
+    }
+
+    /** Something sent here with Share, or by picking Hearth after selecting some text. */
+    private void take(Intent i) {
+        final String action = i == null ? null : i.getAction();
+        if (action == null) return;
+        final boolean many = Intent.ACTION_SEND_MULTIPLE.equals(action), words = Intent.ACTION_PROCESS_TEXT.equals(action);
+        if (!many && !words && !Intent.ACTION_SEND.equals(action)) return;
+        final CharSequence said = i.getCharSequenceExtra(words ? Intent.EXTRA_PROCESS_TEXT : Intent.EXTRA_TEXT);
+        final String type = i.getType() == null ? "" : i.getType();
+        final ArrayList<Uri> files = new ArrayList<>();
+        if (many) {
+            ArrayList<Uri> l = i.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+            if (l != null) files.addAll(l);
+        } else if (!words && (said == null || !type.startsWith("text/"))) {
+            Uri u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (u != null) files.add(u);
+        }
+        setIntent(new Intent(this, MainActivity.class));
+        new Thread(() -> {
+            try {
+                JSONObject out = new JSONObject().put("text", said == null ? "" : said.toString());
+                JSONArray list = new JSONArray();
+                for (Uri u : files.subList(0, Math.min(6, files.size()))) {
+                    // Only files another app has handed over, never one of our own
+                    if (!ContentResolver.SCHEME_CONTENT.equals(u.getScheme())) continue;
+                    String kind = getContentResolver().getType(u), name = "shared";
+                    try (Cursor q = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                        if (q != null && q.moveToFirst() && q.getString(0) != null) name = q.getString(0);
+                    } catch (Exception ignored) {
+                    }
+                    byte[] data;
+                    if ((kind == null ? type : kind).startsWith("image/")) {
+                        data = Reader.photo(this, u);
+                        kind = "image/jpeg";
+                    } else try (InputStream in = getContentResolver().openInputStream(u)) {
+                        data = in == null ? new byte[0] : drain(in, 40000000);
+                    }
+                    list.put(new JSONObject().put("name", name).put("type", kind == null ? "" : kind).put("data", Base64.encodeToString(data, Base64.NO_WRAP)));
+                }
+                synchronized (this) {
+                    incoming = out.put("files", list).toString();
+                }
+                runOnUiThread(() -> web.evaluateJavascript("window.__shared&&window.__shared()", null));
+            } catch (Exception | OutOfMemoryError ignored) {
+            }
+        }).start();
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        take(i);
+    }
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -207,6 +340,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        agent = s.getUserAgentString();
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -250,6 +384,7 @@ public class MainActivity extends Activity {
         });
         if (state != null) web.restoreState(state);
         else web.loadUrl("https://" + HOST + "/index.html");
+        if (state == null) take(getIntent());
     }
 
     /** Opens the camera app. The photo is kept in the gallery too, under Pictures/Hearth. */

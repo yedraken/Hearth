@@ -17,14 +17,16 @@ function cutMins(r,ing,k){const[id,q0,u,prep]=ing,fd=food(id),q=q0*k,g=grams(fd,
  return fd.aisle==='veg'?1.5*fine:0}
 const PASSIVE=(h,m)=>h==='oven'&&m>=12||(h==='low'||h==='medlow')&&m>=15||h==='none'&&m>=20;
 /* Minutes a step needs on top of what it says: cold stock or rice has to come up to a simmer first */
+/* Is this food used in this step? Imported recipes keep their own words, so they carry a list instead. */
+const inStep=(r,s,x)=>s[2].includes('{'+x[0])||!!(r.uses&&(r.uses[r.steps.indexOf(s)]||[]).includes(r.ing.indexOf(x)));
 function lagOf(r,s,k){const[h,m,t]=s;if(h==='none'||h==='off'||h==='oven'||/\bbring\b/i.test(t)||m>=60)return 0;if(/\{(?:rice|riceBasmati|brownRice)\}/.test(t)&&/simmer/i.test(t))return 4;
- let ml=0;for(const x of r.ing)if(/^stock/.test(x[0])&&t.includes('{'+x[0])&&x[2]==='ml')ml+=x[1]*k;const w=t.match(/([\d.]+) ?(ml|litres?) (?:of )?(?:cold )?water/i);if(w)ml+=+w[1]*(w[2]==='ml'?1:1000);return ml>=500?Math.min(12,Math.round(ml/300*hobK())):0}
+ let ml=0;for(const x of r.ing)if(/^stock/.test(x[0])&&inStep(r,s,x)&&x[2]==='ml')ml+=x[1]*k;const w=t.match(/([\d.]+) ?(ml|litres?) (?:of )?(?:cold )?water/i);if(w)ml+=+w[1]*(w[2]==='ml'?1:1000);return ml>=500?Math.min(12,Math.round(ml/300*hobK())):0}
 const WATER_RE=/boiling (?:salted )?water|salted (?:boiling )?water|Boil \{(?:pasta|noodles|potato|potatoNew|egg|penne|spaghetti|udon)|simmering water|water to (?:a|the) (?:bare |gentle )?(?:boil|simmer)/i;
 function timing(r,k=1){const key=r.id+'|'+k;if(!r.mine&&timing.c[key])return timing.c[key];
  let end=0,start=0,passive=0;const done=new Set(),rows=[];let water=null,cut=0;const cuts=[];
  r.steps.forEach((s,i)=>{const[h,m,t,par]=s;let lag=lagOf(r,s,k),mm=m;
   /* chopping named inside this step, against the minutes it allows */
-  const here=r.ing.filter(x=>!done.has(x)&&t.includes('{'+x[0])),est=x=>cutMins(r,x,k);
+  const here=r.ing.filter(x=>!done.has(x)&&inStep(r,s,x)),est=x=>cutMins(r,x,k);
   if(h==='none'&&CUT_RE.test(t)&&m<20){const need=here.reduce((a,x)=>a+est(x),0);here.forEach(x=>done.add(x));if(need+1>m){mm=Math.round(need+1)}}
   else here.forEach(x=>{done.add(x);const c=est(x);if(!c)return;if(passive>=c+2){passive-=c;return}cut+=c;if(c>=.5)cuts.push([x,c])});
   if(!par)start=end;const gap=!par&&i&&h!=='none'&&!PASSIVE(h,m)?1:0,row={start:start+(par?0:gap),m,run:mm+lag};
@@ -45,5 +47,5 @@ R.forEach(r=>{const f=SLOW_STEPS[r.id];if(f)for(const n in f)if(f[n]&&r.steps[n-
 const AHEAD={'ackee-saltfish':[600,'Soak the salt cod overnight.'],'bacalhau-a-bras':[30,'Soak salt cod for 24–48 hours, or salt fresh cod for 30 minutes.'],'garlic-rice-egg':[0,'You need rice that’s already cooked and cold.'],'ginger-chicken-congee':[60,'Freeze the rinsed rice for an hour.'],'buttermilk-roast-chicken':[720,'Put the chicken in its buttermilk the day before.'],'vanilla-ice-cream':[0,'If your machine’s bowl needs freezing, do it the day before.'],'country-sourdough':[240,'Feed your starter 4–8 hours before.']};
 const aheadMins=r=>(AHEAD[r.id]||[0])[0];
 /* "Chop 1 onion, 2 carrots" and the rest of the get-ready list */
-function readyHTML(r,t,start){const pt=S.chain?chainPart(r.id):null,sk=pt&&pt.day?pt.day.skip:[],names=t.cuts.filter(([x])=>!sk.includes(x[0])).slice(0,5).map(([x])=>lc1(fname(food(x[0])).replace(/\s*\(.*?\)/g,''))),b=readyBits(r,t);b.push(fadeOf(r)==='mem'&&!keepAmounts(r)?'Get everything out. Can you remember what needs chopping?':names.length?`Get everything out. Weigh it, and prepare the ${listOf([...new Set(names)])}.`:'Get everything out, and weigh it.');
+function readyHTML(r,t,start){const pt=S.chain?chainPart(r.id):null,sk=pt&&pt.day?pt.day.skip:[],names=t.cuts.filter(([x])=>!sk.includes(x[0])).slice(0,5).map(([x])=>x[5]?lc1(x[5].name):lc1(fname(food(x[0])).replace(/\s*\(.*?\)/g,''))),b=readyBits(r,t);b.push(fadeOf(r)==='mem'&&!keepAmounts(r)?'Get everything out. Can you remember what needs chopping?':names.length?`Get everything out. Weigh it, and prepare the ${listOf([...new Set(names)])}.`:'Get everything out, and weigh it.');
  return `<li class="step ready"><div class="when"><span class="no">✓</span><span class="clock">${start}</span></div><div><div class="meta"><span class="par">Get ready, about ${t.ready} min</span></div><p class="txt">${esc(b.join(' '))}</p></div></li>`}

@@ -17,6 +17,7 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 - **It learns how you cook:** cook mode times each step, and recipe times shift to your speed. Three short kitchen tests set your oven temperatures, water times and best shelf. Recipes get shorter as you learn them, until you're cooking from memory.
 - **All at once:** one screen that runs several dishes together, with a timer for each. It tells you what to start and when, and moves everything if you fall behind.
 - **Cook once, eat three ways:** nine plans where one big cook makes three different dinners, with the shopping worked out.
+- **Import a recipe:** share a link to the Android app, or paste text, or open a photo, PDF, Word file or an export from another recipe app. It converts the units, works out heat, timers and what each step needs, and shows you anything doubtful next to the original before it saves. AI can read handwriting and tidy up, and its answer is checked against the original. On the website, browsers don't let one page open another, so you paste the page instead of its link.
 - **Cook mode:** one step at a time, with timers that ring even when the Android app is closed. Go hands-free, and it reads aloud and listens for "next", "repeat" or "set a timer".
 - **My kitchen:** list what's in, and it suggests dinners from the food going off first. After each cook it asks one question, and adjusts that recipe for next time. Your notes, photos, own recipes and backup live here too.
 - **Learn:** a 41-lesson professional course, from stocks and jus to butchery, pastry, plating and running a service. Each lesson has the reasoning, worked methods with amounts and timings, tables, videos, faults and fixes, and a drill. Formulas scale to any amount. Tap **Ask** on any lesson, technique, recipe or step to ask a question about it, and save the answer to your notes. There are also ten five-minute tastings to train your palate, basics, knife skills, drawings, a plating guide, an equipment guide to 127 pieces of kit with pros, cons and side-by-side tables, and a technique library.
@@ -26,7 +27,7 @@ A cooking app that thinks like a friend who went to culinary school. It looks at
 Tap **Add AI** on the Today page, pick a provider, paste your key and tap **Connect**. The app loads that provider's current models for you to choose from. You can use DeepSeek, Mistral, Kimi, OpenAI, Gemini, Claude, Qwen, Groq, OpenRouter, or any service that copies OpenAI's format.
 
 - On Android, your key is encrypted on the phone and kept out of Google's automatic backup. In a browser, it's saved unencrypted in that browser. It's sent to the provider you picked and nowhere else, and it's left out of exports and backups. Never put a key in this repository.
-- The provider receives your question, your last few questions and answers, the text of the page you're asking about, and what the app knows about your kitchen, day, budget, diet and allergies. Your notes aren't sent. A photo is only sent if you use "Is it done?", shrunk and without its location. You pay them for use.
+- The provider receives your question, your last few questions and answers, the text of the page you're asking about, and what the app knows about your kitchen, day, budget, diet and allergies. Your notes aren't sent. When you import a recipe, it gets that recipe and nothing about you. If you ask it to change one, it also gets your allergies and where you shop. A photo is only sent if you use "Is it done?" or import from a photo, shrunk and without its location. You pay them for use.
 - The app checks each answer: it drops recipes that don't exist or clash with your allergies, and hides made-up dishes that mention those foods. It can still miss things.
 - Some providers block requests from web pages. If one fails on the website, use the Android app.
 
@@ -34,9 +35,11 @@ Tap **Add AI** on the Today page, pick a provider, paste your key and tap **Conn
 
 Everything you add stays on your device, unless you back it up or use AI. In the Claude version it's saved with the page. **My kitchen > Backup** makes one file that works in the app, on the website and in the Claude version. It never contains your AI key. The file isn't encrypted, so treat it like any private document.
 
+The Android app can also save a copy to Downloads every week. Turn that on in the same place.
+
 On Android, your phone's own Google backup may also keep a copy of your notes and settings, but not your key.
 
-The Android app asks for two things when you first need them: notifications, for timers, and the microphone, for hands-free. Dish photos use your phone's own camera app. Hearth only listens while hands-free is on and the app is open. Your phone's speech service turns speech into text, and may send it to its maker, such as Google.
+The Android app asks for two things when you first need them: notifications, for timers, and the microphone, for hands-free. Dish photos use your phone's own camera app. Printed recipes are read on the phone with Google's ML Kit, and the photo isn't uploaded. ML Kit does send Google some [technical data](https://developers.google.com/ml-kit/android-data-disclosure), such as your phone's model and how fast it ran. If you use AI to read a photo, the photo goes to the provider you picked. When you import a link, the app opens that page like a browser would, without cookies. Hearth only listens while hands-free is on and the app is open. Your phone's speech service turns speech into text, and may send it to its maker, such as Google.
 
 ## Please note
 

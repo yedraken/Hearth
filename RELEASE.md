@@ -1,5 +1,18 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 3.2: import a recipe from anywhere.**
+
+- **Share a recipe straight to Hearth.** In your browser, YouTube, TikTok or Instagram, tap Share and pick Hearth. Or paste a link in My kitchen > Import a recipe.
+- **It reads almost anything:** web pages, copied text, video descriptions, photos of printed pages, PDFs, Word files, and exports from Paprika, Mealie, Tandoor, Crouton and Nextcloud. Whole collections come in at once.
+- **It sorts it out.** Cups, ounces and Fahrenheit turn into grams and fan temperatures. Steps get heat levels, timers and the ingredients they need. If a recipe says onions soften in 3 minutes, it allows 8 and tells you.
+- **You check it before it saves,** next to the original. It points out anything odd: an ingredient the method never uses, a step with no time, a missing safety check for meat, or something you're allergic to.
+- **AI can help, if you've added it.** It reads handwriting, translates, untangles muddled steps, and makes changes like "make it vegetarian". Hearth compares its answer with the original, and flags any amount, time or temperature that changed.
+- **Imported recipes are full recipes.** They have calories, costs, scaling, a shop list, cook mode and All at once.
+- **Backups carry all of it.** The phone app can save a copy to Downloads every week, on its own. You can undo a restore, or save only your recipes to a file.
+- **Fixed:** a dinner using one of your own recipes no longer stops if the app restarts.
+
+The app is bigger than before, because it now holds what it needs to read photos without sending them anywhere.
+
 **New in 3.1: cook everything at once.**
 
 - **One screen runs the whole dinner.** Go to Plan > All at once, add your dishes, and pick a time to eat. It tells you what to do now, what's on the go and what's next, so pasta, sauce and chicken finish together.

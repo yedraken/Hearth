@@ -80,6 +80,27 @@ for try in 1 2 3; do
 done
 if [ "$d1/$d3/$d4" = "true,0/true,true,0,true/0" ] && [ "$d2" -gt 0 ]; then echo "::notice::A dinner sets phone alarms when you leave, and is still running after the app is closed"; else echo "::error::$say. $(why)"; exit 1; fi
 
+# Importing: a real link, a private address it must refuse, printed words in a photo, the Share button, and the weekly copy
+good=no
+for try in 1 2 3; do
+  [ -n "$(main)" ] || { adb shell am start -W -n com.larderlab.app/.MainActivity >/dev/null; sleep 8; }
+  hook
+  i1=$(ask "impFetch('https://raw.githubusercontent.com/yedraken/Hearth/main/tests/samples/page.html').then(p=>{const r=p.status===200?impPage(pageText(p),p.url).recipes[0]:null;return p.status+','+(r?impDoc(impDraft(r)).ings.split(String.fromCharCode(10)).length:0)})")
+  i2=$(ask "Promise.all(['https://10.0.2.2/','https://127.0.0.1/','https://localhost/'].map(impFetch)).then(l=>l.map(p=>p.status).join())")
+  i3=$(ask "(async()=>{const c=document.createElement('canvas');c.width=1200;c.height=1000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,1000);x.fillStyle='#111';x.font='44px serif';['Leek soup','Serves 4','Ingredients','50g butter','3 leeks, sliced','2 potatoes','Method','Fry the leeks for 10 minutes.','Add the potatoes and simmer for 20 minutes.'].forEach((t,i)=>x.fillText(t,80,90+i*95));const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));S.imp=null;impOpen();await impPhotos([b]);const D=S.imp.D;return D?D.title+'|'+D.rows.map(w=>lineOf(w)).join('|')+'|'+D.st.length:'nothing: '+S.imp.err+' '+S.imp.text})()")
+  i4=$(ask "(async()=>{const A=window.AndroidBridge,a=A.autosave('hearth-auto-backup.json','{\"n\":1}'),b=A.autosave('hearth-auto-backup.json',await backupMake());S.imp=null;go('today');return a+','+b})()")
+  copies=$(adb shell ls /sdcard/Download | tr -d '\r' | grep -c "auto-backup"); right=$(adb shell head -c 60 /sdcard/Download/hearth-auto-backup.json | grep -c '"app":"hearth"')
+  adb shell "am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Beans on toast. Ingredients: 1 tin baked beans, 2 slices of bread, 10g butter. Method: 1. Heat the beans for 4 minutes. 2. Toast the bread and butter it.' com.larderlab.app/.MainActivity" >/dev/null; sleep 4
+  i5=$(ask "S.imp&&S.imp.D?S.imp.D.title+','+S.imp.D.rows.length+','+S.imp.D.st.length:'nothing '+location.hash+' '+(S.imp&&S.imp.err)")
+  tasks=$(adb shell dumpsys activity activities | grep -c "Hist .*larderlab"); ask "(()=>{S.imp=null;store.set('imp',null);go('today');return 1})()" >/dev/null
+  got="Importing on the phone, try $try: link $i1, private addresses $i2, photo $i3, weekly copy $i4 ($copies file, right one $right), shared text $i5, windows $tasks"
+  echo "$got"
+  if adb logcat -d | grep -q "Process: com.larderlab.app"; then echo "::error::The app crashed while importing. $got. $(died)"; exit 1; fi
+  [ "$i1/$i2/$i4/$copies/$right/$i5/$tasks" = "200,3/0,0,0/true,true/1/1/Beans on toast,3,2/1" ] && [ "$i3" = "Leek soup|50g butter|3 leeks, sliced|2 potatoes|2" ] && { good=yes; break; }
+  echo "::warning::$got. $(why)"
+done
+if [ $good = yes ]; then echo "::notice::Links, photos, sharing and the weekly copy all work on the phone"; else echo "::error::$got. $(why)"; exit 1; fi
+
 # The emulator now and then drops an alarm and its notification together (seen once, then fine on the same build), so a miss gets one more try.
 # Two misses in a row fail the build, and every miss is logged with what the phone knew before and after closing.
 alarms() { adb shell dumpsys alarm | grep -A3 com.larderlab.app | head -12 | tr '\r\n' '  ' | cut -c1-600; }

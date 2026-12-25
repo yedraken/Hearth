@@ -177,7 +177,12 @@ function liveEnd(){S.live=null;liveKeep();LIVE_WAKE=false;unwake();LIVE_SIG='';l
 function liveDo(f){const L=S.live;if(!L)return;L.hist=[...(L.hist||[]),JSON.stringify([L.t,L.target])].slice(-15);f(L);L.sure=false;liveKeep();const s=liveSettle();liveTimers(s);if(L.on){renderLive(s);liveTell(s)}}
 const liveMark=(k,o)=>L=>{const s=liveState(),t=liveTask(s,k),n=Date.now();L.t[k]={...(L.t[k]||{}),...o(L.t[k]||{},n),a:t?t.act:false}};
 /* An old dinner nobody finished */
-const liveCheck=()=>{const L=S.live;if(!L)return;if(!Array.isArray(L.ids)||!L.ids.every(plateDish)||!L.t||Date.now()>L.target+6*36e5){S.live=null;liveKeep();return}L.hist=L.hist||[];L.base=L.base||{};L.rang=0};
+/* After your own recipes load, change or go: pick up a dinner that was waiting, and close anything whose recipe has gone */
+function mineChanged(){const W=S.liveWait;if(W&&!S.live){S.liveWait=null;if(W.ids.every(plateDish)){S.live=W;liveCheck();syncTimers()}else liveKeep()}
+ if(S.live&&!S.live.ids.every(plateDish)){liveEnd();toast('That dinner used a recipe that’s been deleted, so I’ve stopped it.')}
+ if(S.cook&&!R.some(r=>r.id===S.cook.id)){hfOff();S.cook=null;unwake();$('#cook').innerHTML='';toast('That recipe has been deleted.')}}
+/* Your own recipes can load a moment after the app does, so a dinner using one waits for it */
+const liveCheck=()=>{const L=S.live;if(!L)return;if(Array.isArray(L.ids)&&L.ids.some(id=>/^u-/.test(id)&&!plateDish(id))&&Date.now()<L.target+6*36e5){S.liveWait=L;S.live=null;return}if(!Array.isArray(L.ids)||!L.ids.every(plateDish)||!L.t||Date.now()>L.target+6*36e5){S.live=null;liveKeep();return}L.hist=L.hist||[];L.base=L.base||{};L.rang=0};
 Object.assign(ENGINE_ACTIONS,{
  livestart:c=>{const ids=S.dinner.filter(plateDish);if(!ids.length)return;const p=dinnerPlan(ids),now=Date.now(),want=eatAt(now),T=c.v==='eat'&&want-p.total*6e4>now?want:now+p.total*6e4;S.live={ids,target:T,base:p.base,order:p.order,t:{},hist:[],t0:c.v==='eat'?0:now,say:false,on:true,rang:now};audio();if(!window.AndroidBridge&&!inArtifact()&&window.Notification&&Notification.permission==='default')try{Notification.requestPermission()}catch(e){}liveOpen()},
  liveopen:()=>liveOpen(),liveclose:()=>liveClose(),
