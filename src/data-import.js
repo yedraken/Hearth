@@ -147,7 +147,7 @@ egg yolk,yolk|320 16 1 27|.5|dairy|g|18
 egg white|=eggWhite
 boneless skinless chicken thigh,skinless boneless chicken thigh,skinless chicken thigh,boneless chicken thigh,chicken thigh fillet|=chickThighSkinless
 chicken thigh,bone in chicken thigh,skin on chicken thigh,chicken piece|=chickThigh
-chicken breast,chicken breast fillet,boneless skinless chicken breast,skinless chicken breast,chicken cutlet,chicken fillet,chicken tender,chicken mini fillet,chicken tenderloin|120 23 0 2.5|.75|meat|m|160
+chicken breast,chicken breast fillet,boneless skinless chicken breast,skinless chicken breast,chicken cutlet,chicken fillet,chicken tender,chicken mini fillet,chicken tenderloin|=chickBreast
 chicken|~chickThighSkinless
 chicken drumstick,drumstick|=chickLeg
 chicken leg,chicken leg quarter,chicken quarter|~chickLeg
@@ -163,7 +163,8 @@ lean beef mince,lean mince,extra lean ground beef,5% beef mince,lean minced beef
 lamb mince,ground lamb,minced lamb|=lambMince
 pork mince,ground pork,minced pork|=porkMince
 sausage meat,sausagemeat,italian sausage,ground sausage,breakfast sausage,bulk sausage|~sausage
-stewing beef,braising steak,stewing steak,beef chuck,chuck roast,chuck steak,beef stew meat,stew meat,diced beef,braising beef,beef shin,shin of beef,short rib,beef short rib,oxtail,beef cheek|~stewBeef
+stewing beef,braising steak,stewing steak,beef chuck,chuck roast,chuck steak,beef stew meat,stew meat,diced beef,braising beef,short rib,beef short rib,oxtail|~stewBeef
+beef cheek,ox cheek,beef cheeks,ox cheeks,beef shin,shin of beef|=beefCheek
 beef brisket,brisket,beef joint,topside,silverside,roasting joint,beef roast,roast beef,rump roast,corned beef|210 21 0 14|1|meat|m
 flank steak,skirt steak,bavette,sirloin steak,sirloin,rump steak,steak,beef steak,flat iron steak,top sirloin,beef strip,beef|~rump
 rib eye steak,ribeye steak,rib eye,ribeye|=ribeye
@@ -361,7 +362,7 @@ cooking spray,oil spray,non stick spray,nonstick cooking spray,spray oil,low cal
 sesame oil,toasted sesame oil|=sesame
 chilli oil,chili oil,chilli crisp,crispy chilli oil,chili crisp|=chilliCrisp
 truffle oil|~olive
-goose fat,duck fat|=gooseFat
+goose fat,duck fat,duck or goose fat,goose or duck fat|=gooseFat
 soy sauce,soy,light soy sauce,dark soy sauce,low sodium soy sauce,reduced sodium soy sauce,reduced salt soy sauce,tamari,soya sauce,coconut aminos,liquid aminos|=soy
 fish sauce,nam pla|=fishSauce
 oyster sauce|=oysterSauce
@@ -521,7 +522,7 @@ const IMP_WORDN={half:.5,'a half':.5,'half a':.5,'half an':.5,quarter:.25,'a qua
 const IMP_UK=[
  [/\bground (beef|pork|lamb|turkey|chicken|veal|chuck|bison)\b/gi,(m,a)=>(a.toLowerCase()==='chuck'?'beef':a)+' mince'],[/\bground meat\b/gi,'mince'],[/\bhamburger meat\b/gi,'beef mince'],
  [/\bfresh cilantro\b/gi,'fresh coriander'],[/\bcilantro\b/gi,'coriander'],[/\b(?:scallion|green onion)(s?)\b/gi,'spring onion$1'],[/\begg ?plant(s?)\b/gi,'aubergine$1'],[/\bzucchinis?\b/gi,m=>/s$/i.test(m)?'courgettes':'courgette'],[/\barugula\b/gi,'rocket'],[/\b(red |green |yellow |orange )?bell pepper(s?)\b/gi,(m,c,s)=>(c||'')+'pepper'+s],[/\bcrushed red pepper(?: flakes)?\b|\bred pepper flakes\b/gi,'chilli flakes'],[/\b(?:garbanzo beans?|garbanzos)\b/gi,'chickpeas'],[/\bnavy beans\b/gi,'haricot beans'],[/\bfava beans\b/gi,'broad beans'],[/\blima beans\b/gi,'butter beans'],[/\brutabagas?\b/gi,'swede'],[/\bbeets\b/gi,'beetroot'],[/\bsnow peas\b/gi,'mangetout'],[/\bcollard greens\b/gi,'spring greens'],[/\bbok choy\b/gi,'pak choi'],[/\bshrimps?\b/gi,'prawns'],
- [/\b(?:unbleached )?all[- ]purpose flour\b|\bAP flour\b/gi,'plain flour'],[/\bself[- ]rising flour\b/gi,'self-raising flour'],[/\bbread flour\b/gi,'strong white bread flour'],[/\bwhole[- ]wheat flour\b/gi,'wholemeal flour'],[/\bcorn ?starch\b/gi,'cornflour'],[/\bbaking soda\b/gi,'bicarbonate of soda'],[/\b(?:confectioners?[’']?s?[’']?|powdered) sugar\b/gi,'icing sugar'],[/\bsuperfine sugar\b/gi,'caster sugar'],[/\bmolasses\b/gi,'black treacle'],[/\bgraham crackers?\b/gi,'digestive biscuits'],[/\b(?:light )?corn syrup\b/gi,'golden syrup'],[/\bvegetable shortening\b|\bshortening\b|\bcrisco\b/gi,'white vegetable fat'],
+ [/\b(?:unbleached )?all[- ]purpose flour\b|\bAP flour\b/gi,'plain flour'],[/\bself[- ]rising flour\b/gi,'self-raising flour'],[/\bbread flour\b/gi,'strong white bread flour'],[/\bwhole[- ]wheat flour\b/gi,'wholemeal flour'],[/\bcorn ?starch\b/gi,'cornflour'],[/\bbaking soda\b/gi,'bicarbonate of soda'],[/\b(?:confectioners?[’']?s?[’']?|powdered) sugar\b/gi,'icing sugar'],[/\bsuperfine sugar\b/gi,'caster sugar'],[/(?<!(?:pomegranate|grape|date|carob|apple) )\bmolasses\b/gi,'black treacle'],[/\bgraham crackers?\b/gi,'digestive biscuits'],[/\b(?:light )?corn syrup\b/gi,'golden syrup'],[/\bvegetable shortening\b|\bshortening\b|\bcrisco\b/gi,'white vegetable fat'],
  [/\bheavy (?:whipping )?cream\b/gi,'double cream'],[/\bwhipping cream\b/gi,'double cream'],[/\blight cream\b/gi,'single cream'],[/\bhalf[- ]and[- ]half\b/gi,'single cream'],[/\bsour cream\b/gi,'soured cream'],[/\b(?:2%|1%|low[- ]fat|reduced[- ]fat) milk\b/gi,'semi-skimmed milk'],[/\bskim milk\b/gi,'skimmed milk'],
  [/\btomato paste\b/gi,'tomato purée'],[/\b(low[- ]sodium )?(chicken|beef|vegetable|veg|turkey) broth\b/gi,(m,a,b)=>(a?'low-salt ':'')+b+' stock'],[/\bbouillon cubes?\b/gi,m=>/s$/i.test(m)?'stock cubes':'stock cube'],[/\bbouillon\b/gi,'stock powder'],[/\bgelatin\b/gi,'gelatine'],[/\byogurt\b/gi,'yoghurt'],[/\bchili(?:es|s)?\b(?= (?:flakes?|powder|oil|paste|sauce|pepper|crisp))/gi,'chilli'],[/\bkosher salt\b/gi,'flaky sea salt'],[/\blow[- ]sodium\b/gi,'low-salt'],
  [/\bcanned\b/gi,'tinned'],[/\b(\d+) (?:cans|can)\b/gi,(m,a)=>a+(+a===1?' tin':' tins')],[/\bcans? of\b/gi,m=>/s of/i.test(m)?'tins of':'tin of'],
