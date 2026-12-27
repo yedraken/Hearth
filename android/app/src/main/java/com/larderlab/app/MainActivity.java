@@ -347,8 +347,17 @@ public class MainActivity extends Activity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
                 if (HOST.equals(u.getHost())) {
+                    String p = u.getPath();
+                    if (p == null || p.isEmpty() || "/".equals(p)) p = "index.html";
+                    else if (p.startsWith("/")) p = p.substring(1);
+                    if (p.contains("..")) return null;
+                    String mime = p.endsWith(".json") ? "application/json"
+                            : p.endsWith(".svg") ? "image/svg+xml"
+                            : p.endsWith(".js") ? "application/javascript"
+                            : p.endsWith(".css") ? "text/css"
+                            : "text/html";
                     try {
-                        return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+                        return new WebResourceResponse(mime, "utf-8", getAssets().open(p));
                     } catch (IOException e) {
                         return null;
                     }

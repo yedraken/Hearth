@@ -117,7 +117,8 @@ const alOf={};for(const k in AL_FOODS)AL_FOODS[k].split(' ').forEach(id=>(alOf[i
 const allergensOf=id=>[...(alOf[id]||[])];
 const recipeAllergens=r=>[...new Set(r.ing.flatMap(i=>allergensOf(i[0])))];
 const LEFTOVERS=['leftoverPasta','leftoverPotato','leftoverGreens','leftoverMeat'];
-const safeFor=(r,avoid)=>!r.mine&&!r.partial&&!avoid.some(a=>recipeAllergens(r).includes(a));
+const safeFor=(r,avoid)=>!avoid.length||(!r.mine&&!r.partial&&!avoid.some(a=>recipeAllergens(r).includes(a)));
+function avoidHits(r,avoid=S.avoid){if(!avoid.length)return[];const byF=recipeAllergens(r),byT=r.mine&&typeof textAllergens==='function'?textAllergens(r.ing.map(i=>food(i[0]).name+' '+(i[3]||'')).join(' ')):[];return avoid.filter(a=>byF.includes(a)||byT.includes(a))}
 
 /* PARTY PLANNER: a menu every guest can eat, within time and money */
 const partyDefaults=()=>({n:6,veg:1,vegan:0,meat:true,avoid:[],mins:180,budget:60,style:'dinner',seed:1});

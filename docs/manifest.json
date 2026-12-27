@@ -1,0 +1,17 @@
+{
+  "name": "Hearth",
+  "short_name": "Hearth",
+  "description": "Calm, honest recipes, cooking science and meal planning — offline first.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#FBF9F5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

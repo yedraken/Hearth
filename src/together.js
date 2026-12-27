@@ -146,7 +146,7 @@ function liveTimers(s){const L=S.live,want={};if(L){s.doing.filter(t=>t.auto&&t.
 const liveSig=s=>[s.due.map(t=>t.k),s.doing.map(t=>t.k),s.up.map(t=>t.k),s.next.slice(0,4).map(t=>t.k),Math.round(s.T/6e4),s.over].join('|');
 let LIVE_SIG='',LIVE_SAID='',LIVE_NAG=0;
 function liveTell(s){const L=S.live,keys=[...s.due,...s.up,...s.hand].map(t=>t.k).sort().join();if(keys===LIVE_SAID){if((s.up.length||s.due.length)&&Date.now()-LIVE_NAG>45e3){LIVE_NAG=Date.now();if(LIVE_NAG-L.rang<2e5)chime()}return}
- const old=new Set(LIVE_SAID.split(',')),fresh=[...s.up,...s.due,...s.hand].filter(t=>!old.has(t.k));LIVE_SAID=keys;if(!fresh.length)return;LIVE_NAG=Date.now();L.rang=LIVE_NAG;const t=fresh[0],up=s.up.includes(t);if(!up)chime();if(L.say)hfSay(`${up?'Time’s up. ':''}${dishShort(t.r)}. ${speakable(up?taskShort(t):taskText(t))}`)}
+ const old=new Set(LIVE_SAID.split(',')),fresh=[...s.up,...s.due,...s.hand].filter(t=>!old.has(t.k));LIVE_SAID=keys;if(!fresh.length)return;LIVE_NAG=Date.now();L.rang=LIVE_NAG;const t=fresh[0],up=s.up.includes(t);if(!up)chime();if(L.say||HF.on)hfSay(`${up?'Time’s up. ':''}${dishShort(t.r)}. ${speakable(up?taskShort(t):taskText(t))}`)}
 /* Keep the screen on while there's something to watch, but not all night */
 let LIVE_WAKE=false;
 function liveWake(s){const L=S.live,want=!!(L&&L.on&&document.visibilityState==='visible'&&(s.doing.length||s.due.length||s.next[0]&&s.next[0].start-s.now<9e5));if(want===LIVE_WAKE)return;LIVE_WAKE=want;if(!want)unwake();else wake().then(()=>{if(S.wake==='off'&&S.live&&S.live.on&&!S.sheet)renderLive()})}
@@ -167,13 +167,13 @@ function renderLive(st){const s=st||liveSettle(),L=S.live;LIVE_SIG=liveSig(s);co
  ${s.next.length&&now.length||s.next.length>1?`<div class="lv-next"><div class="cook-n">Next</div><ol>${s.next.slice(now.length?0:1,now.length?4:5).map(t=>`<li><time>${hhmm(t.start)}</time><span><b>${esc(taskName(t))}</b> ${esc(taskShort(t))}</span></li>`).join('')}</ol></div>`:''}
  ${ready.length?`<div class="lv-ready"><div class="cook-n">Ready</div>${ready.map(({r})=>`<p><b>${esc(dishShort(r))}</b> ${waitSay(r)}</p>`).join('')}</div>`:''}
  ${lanesHTML(s,L.t0,s.T,s.now)}`}</div>
- <div class="cook-x"><div class="lv-say"><button class="hf-b${L.say?' on':''}" data-a="livesay" aria-pressed="${!!L.say}">${L.say?'Reading it out':'Read it out to me'}</button>${L.sure?`<button class="hf-b" data-a="livestop">Yes, stop cooking this</button><button class="hf-b" data-a="livestopno">Keep going</button>`:`<button class="hf-b" data-a="livesure">Stop</button>`}</div><div class="cook-f"><button class="prev" data-a="liveundo" ${L.hist.length?'':'disabled'}>Undo</button><button class="next" data-a="livelate" ${s.over?'disabled':''}>I need 5 more minutes</button></div></div></section>`};
+ <div class="cook-x"><div class="lv-say"><div class="hf" id="hf">${hfInner()}</div>${L.sure?`<div class="lv-stop"><button class="hf-b" data-a="livestop">Yes, stop cooking this</button><button class="hf-b" data-a="livestopno">Keep going</button></div>`:`<button class="hf-b" data-a="livesure">Stop</button>`}</div><div class="cook-f"><button class="prev" data-a="liveundo" ${L.hist.length?'':'disabled'}>Undo</button><button class="next" data-a="livelate" ${s.over?'disabled':''}>I need 5 more minutes</button></div></div></section>`};
  keepUI(box,()=>was===at,draw);const b=box.querySelector('.cook-b');if(b&&was===at)b.scrollTop=y}
 function liveBanner(){const L=S.live;if(!L||L.on)return '';const s=liveState(),t=[...s.up,...s.hand,...s.due][0]||s.next[0];return `<section class="chainbar"><span class="label">${Object.keys(L.t).length?'Dinner’s cooking':'Dinner’s planned'}</span><h2>Eat at ${hhmm(s.T)}${morrow(s.T)}</h2><p>${t?`${s.next[0]===t?'Next':'Now'}: ${esc(dishShort(t.r))}, ${esc(taskShort(t))}${s.next[0]===t?' at '+hhmm(t.start)+morrow(t.start):''}.`:s.over?'Everything’s ready.':'Timers are running.'}</p><div class="pbtns"><button class="btn sm" data-a="liveopen">Back to it</button></div></section>`}
 /* STARTING AND STOPPING */
 function liveOpen(){if(!S.live)return;audio();if(S.cook)cookOut();S.live.on=true;S.live.sure=false;S.sheet=null;LIVE_SAID='';liveKeep();render(1);liveTick()}
-function liveClose(){if(!S.live)return;S.live.on=false;liveKeep();LIVE_WAKE=false;unwake();if(S.live.say)hfQuiet();$('#cook').innerHTML='';liveTimers(liveState());render(1)}
-function liveEnd(){S.live=null;liveKeep();LIVE_WAKE=false;unwake();LIVE_SIG='';liveTimers({doing:[],next:[],now:Date.now()});$('#cook').innerHTML='';render(1)}
+function liveClose(){if(!S.live)return;hfOff();S.live.on=false;liveKeep();LIVE_WAKE=false;unwake();$('#cook').innerHTML='';liveTimers(liveState());render(1)}
+function liveEnd(){hfOff();S.live=null;liveKeep();LIVE_WAKE=false;unwake();LIVE_SIG='';liveTimers({doing:[],next:[],now:Date.now()});$('#cook').innerHTML='';render(1)}
 function liveDo(f){const L=S.live;if(!L)return;L.hist=[...(L.hist||[]),JSON.stringify([L.t,L.target])].slice(-15);f(L);L.sure=false;liveKeep();const s=liveSettle();liveTimers(s);if(L.on){renderLive(s);liveTell(s)}}
 const liveMark=(k,o)=>L=>{const s=liveState(),t=liveTask(s,k),n=Date.now();L.t[k]={...(L.t[k]||{}),...o(L.t[k]||{},n),a:t?t.act:false}};
 /* An old dinner nobody finished */
@@ -190,7 +190,7 @@ Object.assign(ENGINE_ACTIONS,{
  liveearly:c=>{audio();liveDo(L=>{const t=liveTask(liveState(),c.v);if(t&&t.act)L.t[c.v]={s:Date.now(),a:true};else L.pull=c.v})},
  livelate:()=>{liveDo(L=>{L.target=Math.max(L.target,liveState().T)+3e5});toast('Everything’s moved 5 minutes later')},
  liveundo:()=>{const L=S.live;if(!L||!L.hist.length)return;const[t,target]=JSON.parse(L.hist[L.hist.length-1]);L.hist=L.hist.slice(0,-1);L.t=t;L.target=target;LIVE_SAID='';liveKeep();const s=liveSettle();liveTimers(s);renderLive(s)},
- livesay:async()=>{const L=S.live;L.say=!L.say;liveKeep();if(!L.say)hfQuiet();else{if(inArtifact()&&!HF.tts)try{HF.tts=await window.claude.use('tts')}catch(e){}LIVE_SAID='';liveTell(liveState())}renderLive()},
+ livesay:()=>HF.on?hfOff():hfOn(),
  livesure:()=>{S.live.sure=true;renderLive()},livestopno:()=>{S.live.sure=false;renderLive()},livestop:()=>{liveEnd();toast('Stopped, and the timers are off')},
  liverec:c=>{liveClose();go('r-'+c.id)},
  livefinish:()=>{const ids=S.live.ids.map(plateDish).filter(r=>r&&!r.mini).map(r=>r.id);liveEnd();ids.forEach(id=>markCooked(id));S.dinner=S.dinner.filter(id=>!ids.includes(id)&&plateDish(id)&&!plateDish(id).mini);eSave('dinner',S.dinner);if(ids.length){S.runAt=0;S.byHeart=false;S.rateR=ids.map(id=>plateDish(id)).sort((a,b)=>(b.course==='Main')-(a.course==='Main'))[0].id;S.sheet='rate'}render(1)},
