@@ -37,9 +37,9 @@ panko|=panko
 stuffing mix,sage and onion stuffing|360 10 70 4|.5|dry|v
 crouton|440 11 62 17|.8|dry|v
 brioche bun,brioche|360 9 50 13|.7|dry|g|60
-pitta bread,pita bread,pitta,pita|265 9 55 1.2|.35|dry|v|60
+pitta bread,pita bread,pitta,pita|=pitta
 naan bread,naan|300 9 48 8|.5|dry|g|130
-bagel|270 10 53 1.6|.45|dry|v|90
+bagel|=bagel
 english muffin|230 9 44 2|.35|dry|v|65
 croissant|410 8 45 22|.7|dry|g|55
 crumpet|190 6 38 1|.25|dry|v|55
@@ -137,7 +137,7 @@ goat cheese,goats cheese,goat s cheese|=goats
 cream cheese,soft cheese,philadelphia,full fat soft cheese|=creamCheese
 ricotta cheese,ricotta|=ricotta
 mascarpone cheese|=mascarpone
-cottage cheese|100 11 3.5 4.5|.4|dairy|g
+cottage cheese|=cottageCheese
 blue cheese,stilton,gorgonzola,roquefort,danish blue,dolcelatte|380 21 .5 33|1.2|dairy|m
 brie,camembert|330 19 .5 28|1|dairy|m
 halloumi cheese,haloumi|=halloumi
@@ -163,7 +163,7 @@ lean beef mince,lean mince,extra lean ground beef,5% beef mince,lean minced beef
 lamb mince,ground lamb,minced lamb|=lambMince
 pork mince,ground pork,minced pork|=porkMince
 sausage meat,sausagemeat,italian sausage,ground sausage,breakfast sausage,bulk sausage|~sausage
-stewing beef,braising steak,stewing steak,beef chuck,chuck roast,chuck steak,beef stew meat,stew meat,diced beef,braising beef,short rib,beef short rib,oxtail|~stewBeef
+stewing beef,braising steak,stewing steak,beef chuck,chuck roast,chuck steak,beef stew meat,stew meat,diced beef,braising beef,short rib,beef short rib|~stewBeef
 beef cheek,ox cheek,beef cheeks,ox cheeks,beef shin,shin of beef|=beefCheek
 beef brisket,brisket,beef joint,topside,silverside,roasting joint,beef roast,roast beef,rump roast,corned beef|210 21 0 14|1|meat|m
 flank steak,skirt steak,bavette,sirloin steak,sirloin,rump steak,steak,beef steak,flat iron steak,top sirloin,beef strip,beef|~rump
@@ -265,7 +265,7 @@ frozen spinach|~spinach
 pak choi,bok choy,baby bok choy,pak choy|=pakChoi
 lettuce,romaine lettuce,romaine,iceberg lettuce,cos lettuce,little gem lettuce,little gem,butter lettuce,gem lettuce|=lettuce
 salad leaf,mixed salad leaf,mixed leaf,mixed green,salad green,spring mix,mesclun|18 1.5 2 .3|.9|veg|v
-rocket,arugula,wild rocket|25 2.6 2 .7|1.3|veg|v
+rocket,arugula,wild rocket|=rocket
 watercress|22 3 .4 1|1.3|veg|v
 radicchio,chicory,endive|20 1.3 3.5 .2|.8|veg|v
 mushroom,chestnut mushroom,button mushroom,cremini mushroom,white mushroom,baby bella mushroom,portobello mushroom,cremini,closed cup mushroom,flat mushroom,sliced mushroom|=mushrooms
@@ -363,14 +363,14 @@ sesame oil,toasted sesame oil|=sesame
 chilli oil,chili oil,chilli crisp,crispy chilli oil,chili crisp|=chilliCrisp
 truffle oil|~olive
 goose fat,duck fat,duck or goose fat,goose or duck fat|=gooseFat
-soy sauce,soy,light soy sauce,dark soy sauce,low sodium soy sauce,reduced sodium soy sauce,reduced salt soy sauce,tamari,soya sauce,coconut aminos,liquid aminos|=soy
+soy sauce,soy,light soy sauce,low sodium soy sauce,reduced sodium soy sauce,reduced salt soy sauce,tamari,soya sauce,coconut aminos,liquid aminos|=soy
 fish sauce,nam pla|=fishSauce
 oyster sauce|=oysterSauce
 hoisin,hoisin sauce|=hoisin
 teriyaki sauce,teriyaki|90 6 16 0|.8|sauce|v
-sweet chilli sauce,sweet chili sauce|230 .5 56 .5|.5|sauce|v
+sweet chilli sauce,sweet chili sauce|=sweetChilli
 sriracha,sriracha sauce|=sriracha
-hot sauce,tabasco,tabasco sauce,frank s red hot,buffalo sauce,cholula,piri piri sauce,peri peri sauce|=hotSauce
+hot sauce,tabasco,tabasco sauce,frank s red hot,buffalo sauce,cholula|=hotSauce
 worcestershire sauce,worcester sauce,lea and perrins|=worcs
 bbq sauce,barbecue sauce|=bbq
 ketchup,tomato ketchup|=ketchup
@@ -384,7 +384,16 @@ ranch dressing,caesar dressing,salad dressing,italian dressing|400 1.5 5 41|.7|s
 hummus,houmous|280 7 11 23|.6|dairy|v
 guacamole|150 2 3 14|1|dairy|v
 salsa,tomato salsa|35 1.3 6 .3|.6|tins|v
-pesto,basil pesto,green pesto,red pesto|430 5 6 43|.9|tins|m
+pesto,basil pesto,red pesto|430 5 6 43|.9|tins|m
+green pesto,vegetarian pesto|=pesto
+peri peri sauce,piri piri sauce,peri peri|=periPeri
+frozen mixed berries,frozen berries,frozen berry,mixed frozen berries|=frozenBerries
+oxtail|=oxtail
+spring roll wrapper,spring roll wrappers,lumpia wrapper|=springRollWrap
+red palm oil,palm oil|=palmOil
+egusi,ground egusi|=egusi
+rice cake,korean rice cake,tteok|=riceCakes
+curry roux,japanese curry roux,curry roux block,japanese curry roux block|=curryRoux
 mango chutney,chutney|230 .5 57 .1|.6|sauce|v
 cranberry sauce|=swedeJam
 jam,raspberry jam,strawberry jam,apricot jam,strawberry preserve,jelly,redcurrant jelly,preserve|=jam
@@ -392,7 +401,8 @@ marmalade|=marmalade
 marmite,vegemite,yeast extract|=marmite
 miso paste,white miso,miso,white miso paste,red miso,red miso paste|=miso
 gochujang|=gochujang
-gochugaru,korean chilli flake,korean chili flake|~chilliPowder
+gochugaru,korean chilli flake,korean chili flake|=gochugaru
+dark soy sauce,dark soy|=darkSoy
 harissa,harissa paste,rose harissa|=harissa
 sambal oelek,sambal,chilli paste,chili garlic sauce,chilli garlic sauce,chili paste|~chilliCrisp
 curry paste,tikka masala paste,tikka paste,korma paste,madras paste,balti paste,madras curry paste,massaman curry paste|180 3 11 13|1|sauce|v
@@ -474,7 +484,7 @@ filo pastry,phyllo dough,phyllo,phyllo pastry,filo|=filo
 pizza dough,pizza base|250 8 50 2|.4|dairy|v
 crescent roll dough,croissant dough,biscuit dough|330 6 38 17|.7|dairy|v
 wonton wrapper,gyoza wrapper,dumpling wrapper,wonton skin|=gyozaWrap
-rice paper,rice paper wrapper,spring roll wrapper|=ricePaper
+rice paper,rice paper wrapper|=ricePaper
 gnocchi,potato gnocchi|=gnocchi
 oven chip,french fry,frozen fry,frozen chip,tater tot,hash brown|160 2.3 25 5.5|.25|frozen|v
 fish finger|=fishFingers

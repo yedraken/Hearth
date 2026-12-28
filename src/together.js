@@ -34,7 +34,7 @@ const MAX_DISH=8;
 const BUSY_RE=/\b(?:fry|frying|soften|sweat|brown|sear|toast|whisk|flip|stir (?:in|constantly)|stirring (?:often|all the time|constantly)|melt|baste|knead|roll|fold|shape|batches|toss (?:often|constantly))\b/i,ALONE_RE=/\b(?:boil(?:ing)?|simmer(?:ing)?|steam|poach|bubbl\w+|leave it|cook gently|cook for exactly)\b/i;
 function handsOf(r,s,run){const[h,m,t]=s;if(/^(?:Rest|Leave|Stand|Chill|Cool|Soak|Marinate|Prove|Cover)\b/.test(t)&&run>=3)return[0,0];if(r.own)return run>3?[1,0]:[run,0];
  if(h==='none'){const m=t.match(/\b(?:rest|leave|chill|soak|marinate|prove|rise|stand|set|freeze|overnight)\b[^.]*?(\d+)\s*(minutes?|hours?)/i),n=m?+m[1]*(/^h/.test(m[2])?60:1):/overnight/i.test(t)&&run>60?run:0;return n>=5&&run>n?[Math.max(1,run-n),0]:n>=5&&run>=8?[3,0]:[run,0]}
- if(h==='oven')return run>=3?[1,0]:[run,0];const tail=/\b(?:mash|shred)\b/i.test(t)?4:/\b(?:drain|crush|toss|blend|lift out|cool under)\b/i.test(t)?2:0;
+ if(h==='oven'||h==='air')return run>=3?[1,0]:[run,0];const tail=/\b(?:mash|shred)\b/i.test(t)?4:/\b(?:drain|crush|toss|blend|lift out|cool under)\b/i.test(t)?2:0;
  if(PASSIVE(h,m)||!activeStep(s)&&run>=5)return[Math.min(2,run),0];
  if(run>=6&&ALONE_RE.test(t)&&!BUSY_RE.test(t))return[2,Math.min(tail,run-4)];return[run,0]}
 /* How badly a finished dish minds waiting: 3 has to be eaten now, .1 is happy for an hour */
@@ -53,14 +53,16 @@ const waitSay=(r,mins=0)=>{const w=waitCost(r),t=r.title.toLowerCase();if(r.id==
 const ovenLead=c=>(c>=215?20:c>=170||!c?15:12)*preK(),ovenOfStep=(r,i)=>{for(let k=i;k>=0;k--){const m=r.steps[k][2].match(/\{oven:(\d+)/);if(m)return +m[1]}const m=r.steps.map(s=>s[2].match(/\{oven:(\d+)/)).find(Boolean);return m?+m[1]:0};
 
 /* One dish as groups of steps. Steps marked "at the same time" share a group. */
-function dishGroups(r){const k=cookScale(r),sc=schedule(r,k),gs=[];sc.rows.forEach((x,i)=>{const s=r.steps[i],run=Math.max(1,Math.round(x.run)),[a,z]=handsOf(r,s,run),row={i,run,a:Math.min(a,run),z,lag:lagOf(r,s,k),late:!!s[3]&&/\b(?:for|in) the last \d+|\bnear the end\b|\bat the end\b/i.test(s[2]),oven:s[0]==='oven'?ovenOfStep(r,i):0};if(s[3]&&gs.length)gs[gs.length-1].push(row);else gs.push([row])});
+function dishGroups(r){const k=cookScale(r),sc=schedule(r,k),gs=[];sc.rows.forEach((x,i)=>{const s=r.steps[i],run=Math.max(1,Math.round(x.run)),[a,z]=handsOf(r,s,run),row={i,run,a:Math.min(a,run),z,lag:lagOf(r,s,k),air:s[0]==='air',late:!!s[3]&&/\b(?:for|in) the last \d+|\bnear the end\b|\bat the end\b/i.test(s[2]),oven:s[0]==='oven'?ovenOfStep(r,i):0};if(s[3]&&gs.length)gs[gs.length-1].push(row);else gs.push([row])});
  if(!r.mini){const h=Math.max(1,Math.round(myTimes(r,timing(r,k)).hands));gs.unshift([{i:'p',run:h,a:h,z:0,lag:0}])}return gs}
 /* A tray into the oven, or pasta into the pan, fits inside a longer job. Two proper jobs never overlap. */
 const LITE=(run,a,z)=>a<=2&&run-a-z>=3,jobsClash=(w,q)=>w[0]<q[1]&&w[1]>q[0]&&!(w[2]&&!q[2]&&q[1]-q[0]>=5||q[2]&&!w[2]&&w[1]-w[0]>=5);
 /* Fit a dish round what's already planned. Times count back from serving. */
-function placeDish(r,gs,busy,early,ovens){let E=early,cost=0,land=early;const out=[],mine=[];
+function placeDish(r,gs,busy,early,ovens,airs=[]){let E=early,cost=0,land=early;const out=[],mine=[];
  for(let g=gs.length-1;g>=0;g--){const G=gs[g],todo=G.filter(x=>x.left===undefined),span=Math.max(...G.map(x=>x.left!==undefined?x.left:x.run)),off=x=>x.late&&G.length>1?span-x.run:0;let B=E+span;const wins=()=>todo.flatMap(x=>{const b=B-off(x);return[[b-x.a,b,LITE(x.run,x.a,x.z)],[b-x.run,b-x.run+x.z]]}).filter(w=>w[1]>w[0]);
-  if(todo.length)for(let go=true,n=0;go&&n<400;n++){go=false;const win=wins();for(const q of busy)for(const w of win)if(jobsClash(w,q)){B+=q[1]-w[0];go=true;break}}
+  if(todo.length)for(let go=true,n=0;go&&n<400;n++){go=false;const win=wins();for(const q of busy)for(const w of win)if(jobsClash(w,q)){B+=q[1]-w[0];go=true;break}
+   /* the basket only holds one dish, or one a drawer */
+   if(!go)for(const x of todo)if(x.air){const b=B-off(x),hit=airs.filter(a=>a[0]<b-.01&&a[1]>b-x.run+.01);if(hit.length>=airDrawers()){const up=Math.min(...hit.map(a=>a[1]));B+=Math.max(1,up-(b-x.run));go=true;break}}}
   const gap=B-span-E,last=G[0],s=last.i==='p'?null:r.steps[last.i],soft=!s||s[0]==='oven'||PASSIVE(s[0],s[1]),w=waitCost(r),hot=s&&r.steps.slice(0,last.i+1).some(x=>!['none','off'].includes(x[0]));if(g===gs.length-1){land=E+gap;cost+=land*w}else cost+=gap*(last.i==='p'?.03:!hot?.15:w>=2.5?3.2:soft?.6:1+w*.5);
   G.forEach(x=>{const b=x.left!==undefined?E+x.left:B-off(x);out.push({...x,r,before:x.left!==undefined?null:b,need:E,end:x.left!==undefined?E:b-x.run,wait:g===gs.length-1?0:Math.round(gap)});if(x.oven)ovens.forEach(o=>{if(Math.abs(o.c-x.oven)>10)cost+=Math.max(0,Math.min(b,o.hi)-Math.max(b-x.run,o.lo))*.5})});mine.push(...wins());E=B}
  return{cost:cost+E*.12,out,mine,len:E,land}}
@@ -70,8 +72,8 @@ function dinnerPlan(ids,L,now){const ds=ids.map((id,n)=>({r:plateDish(id),n})).f
  ds.forEach(x=>{x.all=dishGroups(x.r);x.w=waitCost(x.r);x.sum=x.all.reduce((a,G)=>a+Math.max(...G.map(y=>y.run)),0)});
  ds.forEach(x=>{x.gs=x.all.map(G=>G.filter(y=>!(st[x.n+'.'+y.i]&&st[x.n+'.'+y.i].d)).map(y=>{const l=left(x.n+'.'+y.i,y.run);return l===undefined?y:{...y,left:l}})).filter(G=>G.length)});
  /* fit the dishes in one at a time, in a given order */
- const fit=order=>{const busy=[],ovens=[],base={},outs=[];let cost=0,len=0;order.forEach(j=>{const{r,n,gs,w}=ds[j],max=L?0:w<=.2?75:45;let best=null;for(let e=0;e<=max;e+=e<10?1:3){const e2=L?(L.base[n]||0):e,p=placeDish(r,gs,busy,plate+e2,ovens);p.e=L?e2:Math.max(0,Math.round(p.land-plate));if(!best||p.cost<best.cost)best=p;if(best.cost<=(plate+e)*w)break}
-   base[n]=best.e;busy.push(...best.mine);cost+=best.cost;len=Math.max(len,best.len);best.out.forEach(x=>{outs.push({...x,n,k:n+'.'+x.i});if(x.oven)ovens.push({r,n,c:x.oven,lo:x.end,hi:x.before===null?1e5:x.before})})});return{order,base,ovens,outs,cost:cost+len*.15}};
+ const fit=order=>{const busy=[],ovens=[],airs=[],base={},outs=[];let cost=0,len=0;order.forEach(j=>{const{r,n,gs,w}=ds[j],max=L?0:w<=.2?75:45;let best=null;for(let e=0;e<=max;e+=e<10?1:3){const e2=L?(L.base[n]||0):e,p=placeDish(r,gs,busy,plate+e2,ovens,airs);p.e=L?e2:Math.max(0,Math.round(p.land-plate));if(!best||p.cost<best.cost)best=p;if(best.cost<=(plate+e)*w)break}
+   base[n]=best.e;busy.push(...best.mine);cost+=best.cost;len=Math.max(len,best.len);best.out.forEach(x=>{outs.push({...x,n,k:n+'.'+x.i});if(x.air)airs.push([x.end,x.before===null?1e5:x.before]);if(x.oven)ovens.push({r,n,c:x.oven,lo:x.end,hi:x.before===null?1e5:x.before})})});return{order,base,ovens,outs,cost:cost+len*.15}};
  /* try likely orders, then keep swapping pairs while it helps */
  const ix=ds.map((x,j)=>j);let bestFit;if(L&&L.order)bestFit=fit(L.order.filter(j=>ds[j]));else{const by=f=>[...ix].sort((a,b)=>f(ds[a],ds[b]));[(a,b)=>b.w-a.w||a.sum-b.sum,(a,b)=>b.sum-a.sum,(a,b)=>a.sum-b.sum].forEach(f=>{const p=fit(by(f));if(!bestFit||p.cost<bestFit.cost-1e-9)bestFit=p});for(let tries=0,go=true;go&&tries<60;){go=false;for(let i=0;i<ix.length&&!go;i++)for(let j=i+1;j<ix.length&&!go;j++){tries++;const o=[...bestFit.order];[o[i],o[j]]=[o[j],o[i]];const p=fit(o);if(p.cost<bestFit.cost-.01){bestFit=p;go=true}}}}
  const{base,ovens}=bestFit;tasks.push(...bestFit.outs);

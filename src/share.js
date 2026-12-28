@@ -28,7 +28,8 @@ async function shareHtml(name,title,html){if(window.AndroidBridge&&window.Androi
  if(!LOG.dl&&navigator.canShare&&/Mobi|Android|iPad|iPhone/i.test(navigator.userAgent)){try{const f=new File([html],name,{type:'text/html'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return}}catch(e){if(e.name==='AbortError')return}}
  return saveFile(name,html)}
 async function shareRecipe(rid){const r=R.find(x=>x.id===rid),mode=r[S.mode]?S.mode:'std';return shareHtml(slug(r)+'.html',r.title,wrapPage(r.title,await recipeHtml(r,mode)))}
-async function shareMenu(i){const o=S.party,m=partyMenus(o)[i];if(!m)return;const tl=dinnerTimeline(m.dishes.map(d=>d.r.id)),t=o.style==='xmas'?`Christmas for ${o.n}`:o.style==='buffet'?`A buffet for ${o.n}`:`Dinner for ${o.n}`,rs=m.dishes.map(d=>d.r);
+const shareMenu=i=>{const m=partyMenus(S.party)[i];return m&&shareMenuOf(m,partyEff(S.party))};
+async function shareMenuOf(m,o){const tl=dinnerTimeline(m.dishes.map(d=>d.r.id)),t=o.style==='xmas'?`Christmas for ${o.n}`:o.style==='buffet'?`A buffet for ${o.n}`:`Dinner for ${o.n}`,rs=m.dishes.map(d=>d.r);
  const extra=`<div class="box al"><p>${alText(rs)}</p>${o.avoid.length?`<p>Planned without: ${esc(o.avoid.map(a=>ALLERGENS[a].toLowerCase()).join(', '))}.</p>`:''}</div><div class="box"><h2>The plan, for serving at ${esc(S.eat)}</h2><ul class="ing">${tl.tasks.map(x=>`<li><b>${clockAt(S.eat,x.before)}</b> ${esc(taskName(x))}: ${clean(taskText(x,m.dishes.find(d=>d.r===x.r).n))}</li>`).join('')}</ul></div>`;
  return shareHtml(t.toLowerCase().replace(/\s+/g,'-')+'.html',t,await bookHtml(t,'The menu, the plan and every recipe.',m.dishes.map(d=>[d.r,'std',d.n]),extra))}
 Object.assign(ENGINE_ACTIONS,{sharerec:c=>shareRecipe(c.id),sharemenu:c=>shareMenu(+c.v)});

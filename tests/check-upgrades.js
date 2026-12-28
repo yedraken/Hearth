@@ -161,25 +161,22 @@ module.exports=async function({b,url,fail,shots}){
 
   /* Manual editing in My week + allergy compliance + Share week */
   await p.evaluate(()=>{eSave('avoid',['milk']);S.ptab='week';go('plan')});
-  await p.click('[data-a=psolve]');
+  await p.click('[data-a=planway][data-v=pick]');
   await p.waitForSelector('.pday');
-  if(await p.evaluate(()=>S.plan.days.some(d=>d.id&&!safeFor(R.find(r=>r.id===d.id),['milk']))))bad('My week planned a milk dish while milk avoided');
-  await p.evaluate(()=>{eSave('avoid',[])});
-  await p.click('[data-a=ppickopen][data-v="0"]');
+  if(await p.evaluate(()=>!S.meals.length||S.meals.some(m=>m.r&&!safeFor(rOf(m.r),['milk']))))bad('My week planned a milk dish while milk avoided');
+  await p.evaluate(()=>{eSave('avoid',[]);render(1)});
+  await p.locator('.pday [data-a=malts]').first().click();
   await p.fill('#pPickQ','carbonara');
-  await p.click('[data-a=ppickset][data-k="0"][data-id="carbonara"]');
-  if(await p.evaluate(()=>S.plan.days[0].id)!=='carbonara')bad('manual week pick failed');
-  await p.click('[data-a=pmove][data-k="0"][data-v="1"]');
-  if(await p.evaluate(()=>S.plan.days[1].id)!=='carbonara')bad('week swap days failed');
-  const cnt0=await p.evaluate(()=>planSummary(S.plan.days,S.plan.opt).seq.length);
-  await p.click('[data-a=poff][data-v="2"]');
-  const cnt1=await p.evaluate(()=>planSummary(S.plan.days,S.plan.opt).seq.length);
-  if(cnt1!==cnt0-1||await p.evaluate(()=>!S.plan.days[2].off))bad('off-night failed');
-  await p.click('[data-a=pdone][data-v="1"]');
-  if(await p.evaluate(()=>!S.plan.days[1].done||!(S.cooked.carbonara&&S.cooked.carbonara.length)))bad('mark day cooked failed');
+  await p.click('[data-a=mswap][data-v="carbonara"]');
+  if(await p.evaluate(()=>S.meals[0].r)!=='carbonara')bad('manual week pick failed');
+  await p.locator('.pday [data-a=mmove][data-v="1"]').first().click();
+  if(await p.evaluate(()=>S.meals[1].r)!=='carbonara')bad('week swap days failed');
+  await p.evaluate(()=>{ENGINE_ACTIONS.moff({id:S.meals[2].id})});
+  if(await p.evaluate(()=>S.meals[2].kind)!=='off')bad('off-night failed');
+  await p.evaluate(()=>{S.shop=[];ENGINE_ACTIONS.mdone({id:S.meals[1].id})});
+  if(await p.evaluate(()=>!S.meals[1].done||!(S.cooked.carbonara&&S.cooked.carbonara.length)))bad('mark day cooked failed');
   await checkUI(p,'wide-week-edited','wide-upg-week.png',true);
-  await p.click('[data-a=pshop]');
-  if(await p.evaluate(()=>S.shop.includes(undefined)||S.serves.carbonara!==S.plan.opt.people))bad('pshop failed after off-night');
+  if(await p.evaluate(()=>pendingMeals().some(m=>m.r==='carbonara'||m.kind==='off')))bad('cooked and off nights still on the shop list');
 
   /* Backup round-trip of all new persisted fields */
   const bkOk=await p.evaluate(async()=>{
@@ -210,9 +207,9 @@ module.exports=async function({b,url,fail,shots}){
 
   /* Mobile My week with picker open & off-night */
   await p.evaluate(()=>{S.ptab='week';go('plan')});
-  await p.click('[data-a=psolve]');
-  await p.click('[data-a=poff][data-v="1"]');
-  await p.click('[data-a=ppickopen][data-v="0"]');
+  await p.click('[data-a=planway][data-v=pick]');
+  await p.evaluate(()=>ENGINE_ACTIONS.moff({id:S.meals[1].id}));
+  await p.locator('.pday [data-a=malts]').first().click();
   await checkUI(p,`${label}-week-picker`,label==='small'?'small-upg-week.png':'',true);
 
   /* Live All at once voice commands (hands-free) */

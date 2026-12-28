@@ -1,5 +1,28 @@
 **To install:** download `hearth.apk` below on your Android phone, open it, and allow "Install unknown apps" if asked. Needs Android 10 or newer.
 
+**New in 4.0: one plan for everything you eat.**
+
+- **Answer "what are we eating?" in one tap.** Decide for me, my favourites, use what I've got, or cook less. Plan one to seven dinners, starting any day.
+- **Everything's in one place.** Dinners, big cooks, parties and packed lunches all have a date. Change one, and Hearth tells you what you no longer need, what you do, and what it does to your shop. Undo is right there.
+- **A shortlist.** Tap Maybe while you browse, then build the week around the ones you want. Puddings and sides go alongside dinner, not instead of it.
+- **Better swaps.** Easier, cheaper or something different, with the reason.
+- **Cook once, your way.** Pick a big cook and choose what it becomes. There are 35 ready-made plans, boxes for the freezer, and help with leftovers.
+- **Hosting, start to finish.** Occasions, guests it remembers, menus you can change, and a list for each day before. Tick "I want to spend time with my guests" for menus that are mostly done before they arrive.
+- **140 new recipes,** including 20-minute dinners, West African, Caribbean and Asian dishes, packed lunches, and what to do with leftovers. They haven't been cook-tested yet, so tell us how they go.
+- **Air fryer support.** Your own settings, steps written for it, two drawers timed together, a course and a reheating guide.
+- **Learn has been rebuilt.** Paths you follow through your dinners, cuisines, experiments, rescue questions, and a studio for perfecting a dish.
+
+**Fixed in 4.0**
+
+- **Keep it meat-free** now does, even if you count no vegetarians.
+- **The vegan chilli plan** buys vegan cheese and spread, not cheddar and butter.
+- **Your allergies** from Today now apply when you plan a party.
+- **Shopping counts a dish every time it's planned,** and drops it when you take it off.
+- **Locked nights and nights off stay put** when you plan again.
+- **Party menus fit the time you gave.**
+- **Truer times.** Jobs that fit inside a long one aren't added on top, optional rests are marked optional, and Lazy means 15 minutes hands-on.
+- **Skills credit the right dish.** A steak no longer counts as cooking eggs.
+
 **New in 3.2: import a recipe from anywhere.**
 
 - **Share a recipe straight to Hearth.** In your browser, YouTube, TikTok or Instagram, tap Share and pick Hearth. Or paste a link in My kitchen > Import a recipe.
